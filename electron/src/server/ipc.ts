@@ -8,7 +8,8 @@ export const IPC_DOMAINS = {
   source: ['import', 'list', 'remove', 'search'],
   notes: ['save', 'list'],
   artifacts: ['run', 'list', 'preview'],
-  wiki: ['search', 'propose', 'decide'],
+  /** 06 的 list / audit 为本模块内新增动作：列表快照与只读审计，不引入新域。 */
+  wiki: ['search', 'propose', 'decide', 'list', 'audit'],
   agents: ['save', 'list'],
   settings: ['get', 'set'],
   usage: ['summary'],
@@ -29,6 +30,9 @@ export const M1_ENABLED_DOMAINS: readonly IpcDomain[] = [
 
 /** M2 开放创作产物域；显隐与排序在 patch 层，不在开放域里写工具分支。 */
 export const M2_ENABLED_DOMAINS: readonly IpcDomain[] = [...M1_ENABLED_DOMAINS, 'artifacts'];
+
+/** M3 开放 Wiki 知识库域；三档挂载组合在 wikiTiers patch 层，不在开放域里写档位分支。 */
+export const M3_ENABLED_DOMAINS: readonly IpcDomain[] = [...M2_ENABLED_DOMAINS, 'wiki'];
 
 /** 主进程 → 渲染进程的事件通道白名单；单通道流式，不引入独立 WebSocket 服务。 */
 export const EVENT_CHANNELS = [

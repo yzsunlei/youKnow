@@ -12,7 +12,7 @@
 | M0 | 工程骨架、dsh 桥接、合规基线、Windows 可行性 Spike | **Go 已拍板**；实机证据与剩余项见 `docs/m0-spike.md` |
 | M1 | 对话工作台 + 资料 / 笔记 / 检索 + 首个可开源版本 | 模块 03 / 04 已落地并跑通 U1→U5 闭环（见 `docs/m1-chat-workspace.md`、`docs/m1-source-notes.md`） |
 | M2 | 创作工具首批 3 个（测验 / 闪卡 / 思维导图） | 模块 05 已落地（见 `docs/m2-creation-tools.md`）；后续批次按配置扩展 |
-| M3 | Wiki 知识库与提案制 | 未启动 |
+| M3 | Wiki 知识库与提案制 | 模块 06 已落地（见 `docs/m3-wiki-proposal.md`）；三档检索 / 提案审核 / 只读审计可用 |
 | M4 | Agent 生态与扩展 | 未启动 |
 | M5 | 高级能力插件（可选、可裁剪） | 未启动 |
 | M6 | 打磨与正式发行 | 未启动 |
@@ -30,7 +30,7 @@ M0 Go 拍板后按「实现 → 自测 → 提交」逐模块推进 M1；Go 是�
 | `system:doctor` / 版本组合清单 | 可用（模块 01） |
 | dsh 钉版本校验 / stdio JSON-RPC 驱动 | 可用（模块 02，未接真实 dsh 进程） |
 | 审批桥接 / 取消守卫 / 会话日志交接 | 可用（模块 02） |
-| 借鉴登记 D01–D08 / clean-room 门禁 / 许可审计 / 三层防线 | 可用（模块 09 + 03/04 追加 D06–D08） |
+| 借鉴登记 D01–D12 / clean-room 门禁 / 许可审计 / 三层防线 | 可用（模块 09 + 03/04 追加 D06–D08、05 追加 D09、06 追加 D10–D12） |
 | 对话工作台：五个 `chat:*` 通道、单 Agent 生命周期、会话事件溯源 | 可用（模块 03） |
 | `agent:chunk` 单通道流式、自研 Vue 组件族、模型配置面板 | 可用（模块 03） |
 | `model_calls` / `usage_daily` / `usage:summary` | 可用（模块 03） |
@@ -42,8 +42,13 @@ M0 Go 拍板后按「实现 → 自测 → 提交」逐模块推进 M1；Go 是�
 | `prompt_versions` 只追加与历史任务重放 | 可用（模块 05） |
 | 工具显隐 / 排序由 `toolVisibility` patch 整块控制 | 可用（模块 05） |
 | 自研 Vue 预览骨架与三个工具预览组件 | 可用（模块 05） |
+| 三档检索（词面 / 上下文 / 引用）由 `wikiTiers` patch 组合表达 | 可用（模块 06） |
+| `citation` 锚点回指 `source_files` + `document_chunks` | 可用（模块 06） |
+| 提案制：`wiki:propose` → 人工 `wiki:decide` → `approved` 才写页 | 可用（模块 06） |
+| `wiki-lint` / `wiki-semantic-audit` 只读插件与 `ctx.skills` 手册索引 | 可用（模块 06） |
 | 与真实模型的一次端到端对话 | 未验证（需真实 dsh 进程与用户自配 provider） |
 | 真实外部渲染服务 / 真实内置 Agent 调用 | 未验证（M2 走本地 executor seam，断网可用） |
+| 语义 / 向量检索、真实模型参与的语义审计 | 未实现（M3 为本地确定性核对，见 `docs/m3-wiki-proposal.md`） |
 
 ## 已知安全缺口（如实披露）
 

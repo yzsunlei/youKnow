@@ -21,6 +21,7 @@
 | `sessionLogUpload` | `disabled` | 整块覆盖远端会话日志上传 |
 | `toolLayer` | `filtered` | 整块覆盖工具面分层过滤 |
 | `toolVisibility` | `enabled` / `order` / `deny` | 整块覆盖创作工具显隐与排序；运行时只按此查表，不写按工具 id 的分支 |
+| `wikiTiers` | `enabled` / `default` / `deny` | 整块覆盖三档检索的挂载组合与默认档；每档的插件序列由 `harness/plugins/wiki.json` 的 `tiers` 定义，运行时按档名查表，不加 `switch(tier)` 分支 |
 
 `checkPatchScope()` 会逐一比对 patch 顶层键与本表登记项，新增键未登记即返回
 `PATCH_SCOPE_UNDOCUMENTED`；`npm run dump-config` 输出组合树与全部顶层键。

@@ -74,6 +74,31 @@ function parseInlineList(line: string): string[] {
   return match[1].split(',').map((s) => s.trim()).filter(Boolean);
 }
 
+export interface WikiTierVisibility {
+  enabled: string[];
+  defaultTier: string;
+  deny: string[];
+}
+
+/** 三档检索的启用组合 / 默认档 / 拒绝档只由 patch 的 wikiTiers 整块给出。 */
+export function readWikiTiers(root: string): WikiTierVisibility {
+  const patchFile = path.join(root, 'harness', 'profiles', 'cordis.patch.yml');
+  const result: WikiTierVisibility = { enabled: [], defaultTier: '', deny: [] };
+  if (!fs.existsSync(patchFile)) return result;
+  const lines = fs.readFileSync(patchFile, 'utf8').split(/\r?\n/);
+  const start = lines.findIndex((l) => /^wikiTiers:/.test(l));
+  if (start < 0) return result;
+  for (const line of lines.slice(start + 1)) {
+    if (/^[a-zA-Z]/.test(line)) break;
+    const m = /^\s+([a-zA-Z]+):\s*(.*)$/.exec(line);
+    if (!m?.[1]) continue;
+    const key = m[1];
+    if (key === 'enabled' || key === 'deny') result[key] = parseInlineList(line);
+    else if (key === 'default') result.defaultTier = (m[2] ?? '').trim();
+  }
+  return result;
+}
+
 /** 显隐与排序只由 patch 整块给出；不解析任意 YAML，只接受本工程声明的行内列表子集。 */
 export function readToolVisibility(root: string): ToolVisibility {
   const patchFile = path.join(root, 'harness', 'profiles', 'cordis.patch.yml');

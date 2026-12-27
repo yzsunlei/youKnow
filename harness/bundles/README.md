@@ -6,5 +6,7 @@ patch 为**整块覆盖而非深合并**，变更覆盖范围须在 `docs/patch-
 - `base-runtime`：M0 起登记的运行时占位 bundle。
 - `creation-tools`：M2 创作工具首批（测验 / 闪卡 / 思维导图）所属 bundle；工具清单在 `harness/plugins/tools.json`，
   显隐与排序仍只由 `toolVisibility` patch 整块决定。
+- `wiki-proposal`：M3 知识库检索 / 提案 / 审计插件所属 bundle；工具与三档组合在 `harness/plugins/wiki.json`，
+  三档启用与默认档由 `wikiTiers` patch 整块决定。
 
 新增 bundle 只加配置，不改外层运行时分支。

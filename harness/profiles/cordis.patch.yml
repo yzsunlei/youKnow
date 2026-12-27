@@ -11,3 +11,9 @@ toolVisibility:
   enabled: [quiz, flashcards, mindmap]
   order: [quiz, flashcards, mindmap]
   deny: []
+# 三档检索挂载组合只在此整块表达；每档挂哪些检索插件由 harness/plugins/wiki.json 的 tiers 定义，
+# 运行时按 enabled / default / deny 查表，不写 switch(tier) 分支。
+wikiTiers:
+  enabled: [tier-lexical, tier-context, tier-cited]
+  default: tier-cited
+  deny: []

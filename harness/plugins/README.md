@@ -14,6 +14,8 @@
 | `tools.json` | 工具清单：id / form / executor / schemaVersion / promptPurpose / promptVersion / preview / input Schema |
 | `schemas/<schema_version>.json` | 产物 JSON Schema；由 `schemaRegistry` 登记，校验失败返回 `ARTIFACT_SCHEMA_INVALID` |
 | `prompts/creation.json` | 自制提示词版本，只追加；`prompt_versions` 表可重放历史任务 |
+| `wiki.json` | M3 检索 / 提案 / 审计工具清单、`tiers` 三档挂载组合、`executors` 查表名、`skills` 手册索引、`riskRules` 高风险规则 |
+| `skills/wiki-maintenance.md` | 自制操作手册，供 `ctx.skills` 登记到 `skill_index`；只写纪律，不写页面 |
 
 ## 扩展纪律（M2 首批 3 个）
 
@@ -23,3 +25,11 @@
 
 新增一个同类工具 = `tools.json` 加一条 + `schemas/` 加一个产物 Schema + `prompts/creation.json` 加一个版本，
 外层运行时代码零改动；`tests/artifacts-config.test.ts` 用这套流程做扩展验证用例。
+
+## 扩展纪律（M3 Wiki 三档检索）
+
+`wiki.json` 的 `tiers` 每档只声明 `plugins` 序列（检索插件 id）与 `limit`；工具清单里每个插件声明 `executor` 名，
+`electron/src/wiki/wikiPlugins.ts` 按 `executors` 查表分发，**不写按工具 id 或档名的运行时分支**。
+`cordis.patch.yml` 的 `wikiTiers` 整块用 `enabled` / `default` / `deny` 控制三档挂载组合，
+`deny` 走 02 的 `ToolGuard` 单调拒绝；变更覆盖范围先登记 `docs/patch-coverage.md`。
+`tests/wiki-config.test.ts` 用「只改配置新增一档」做扩展验证用例。

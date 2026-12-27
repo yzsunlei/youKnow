@@ -1,0 +1,119 @@
+{
+  "tiers": [
+    {
+      "id": "tier-lexical",
+      "label": "词面档",
+      "plugins": ["wiki-retrieve"],
+      "limit": 3
+    },
+    {
+      "id": "tier-context",
+      "label": "上下文档",
+      "plugins": ["wiki-retrieve", "wiki-expand"],
+      "limit": 6
+    },
+    {
+      "id": "tier-cited",
+      "label": "引用档",
+      "plugins": ["wiki-retrieve", "wiki-expand", "wiki-cite"],
+      "limit": 8
+    }
+  ],
+  "tools": [
+    {
+      "id": "wiki-retrieve",
+      "form": "retrieval",
+      "executor": "lexical-scan",
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "description": "检索词" },
+          "workspaceId": { "type": "string" },
+          "bookId": { "type": "string" },
+          "limit": { "type": "number" }
+        },
+        "required": ["query"]
+      }
+    },
+    {
+      "id": "wiki-expand",
+      "form": "retrieval",
+      "executor": "context-expand",
+      "input": {
+        "type": "object",
+        "properties": {
+          "workspaceId": { "type": "string" },
+          "bookId": { "type": "string" }
+        }
+      }
+    },
+    {
+      "id": "wiki-cite",
+      "form": "retrieval",
+      "executor": "citation-anchor",
+      "input": {
+        "type": "object",
+        "properties": {
+          "workspaceId": { "type": "string" },
+          "bookId": { "type": "string" }
+        }
+      }
+    },
+    {
+      "id": "wiki-propose",
+      "form": "proposal",
+      "executor": "proposal-gate",
+      "input": {
+        "type": "object",
+        "properties": {
+          "pageId": { "type": "string" },
+          "bookId": { "type": "string" },
+          "patch": { "type": "object" },
+          "sourceIds": { "type": "array" },
+          "passageIds": { "type": "array" },
+          "risk": { "type": "string" }
+        },
+        "required": ["pageId"]
+      }
+    },
+    {
+      "id": "wiki-lint",
+      "form": "audit",
+      "executor": "page-lint",
+      "input": {
+        "type": "object",
+        "properties": {
+          "bookId": { "type": "string" },
+          "pageId": { "type": "string" }
+        }
+      }
+    },
+    {
+      "id": "wiki-semantic-audit",
+      "form": "audit",
+      "executor": "semantic-audit",
+      "input": {
+        "type": "object",
+        "properties": {
+          "bookId": { "type": "string" },
+          "pageId": { "type": "string" }
+        }
+      }
+    }
+  ],
+  "executors": ["lexical-scan", "context-expand", "citation-anchor", "proposal-gate", "page-lint", "semantic-audit"],
+  "skills": [
+    {
+      "id": "wiki-maintenance",
+      "scope": "workspace",
+      "path": "harness/plugins/skills/wiki-maintenance.md",
+      "priority": 10,
+      "enabled": true
+    }
+  ],
+  "riskRules": {
+    "highRiskPatchKeys": ["body", "title", "delete"],
+    "highRiskBodyChars": 240,
+    "requirePassageForEverySource": true
+  }
+}
