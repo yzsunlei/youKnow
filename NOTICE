@@ -25,8 +25,16 @@ M3 模块 06 新增自制 `harness/plugins/wiki.json`（三档检索组合 / 工
 M4 模块 07 新增自制 `harness/plugins/agents.json`（四级 Skill scope / 4 个内置 Agent 配置 / 自制 Skill 索引 /
 MCP 连接插件与不支持项清单 / 子代理剔除清单 / 健康检查项）与自制手册
 `harness/plugins/skills/agent-authoring.md`、`harness/plugins/skills/study-workflow.md`，
-均为本工程 clean-room 自撰，无第三方来源、无再分发义务；预览组件、静态 HTML、Wiki 与 Agent 视图亦为自研，
+M5 模块 08 新增自制 `harness/plugins/advanced.json`（八项高级能力清单 / executor 查表 / 出网面 /
+二进制与 SDK 许可审计条目 / 成长画像与自管理边界）、`harness/plugins/advanced/advanced-state-1.json`（能力状态 Schema）
+与自制手册 `harness/plugins/skills/advanced-operations.md`，
+均为本工程 clean-room 自撰，无第三方来源、无再分发义务；预览组件、静态 HTML、Wiki、Agent 与高级能力视图亦为自研，
 不引入图标 / 字体 / 动画素材，不复制任何既有项目的内置 Agent / Skill 资产。
-后续新增自制资源须登记来源与许可并追加到本表。
+
+M5 二进制 / SDK 许可审计清单见 `docs/advanced-license-audit.md`：ffmpeg / Python venv / OfficeCLI 类二进制
+与微信桥 SDK **当前一律未引入**，许可条款与再分发义务未核实、审计结论为「不加载」，不随安装包分发；
+启用任一相关能力前须先完成逐项书面审计并回填本表与许可审计清单，未通过则不加载。
+本模块不新增 npm 依赖、不新增迁移表（自管理只写 v004 已有 `settings` 表）。
+后续新增自制资源或第三方组件须登记来源与许可并追加到本表。
 本工程不复制 Reviva（AGPL-3.0）的源码、内置资产与品牌，借鉴设计逐条登记在
 LICENSES/borrowed-designs.md，且「是否复制代码」一律为「否」。

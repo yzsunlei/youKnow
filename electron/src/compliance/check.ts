@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { verifyPin } from '../bridge/versionPin.js';
-import { checkPatchScope } from '../bridge/patchGovernance.js';
+import { checkPatchScope, readAdvancedCapabilities } from '../bridge/patchGovernance.js';
 import { checkEnv } from '../server/config.js';
 import type { ErrorCode } from '../server/errors.js';
 import { checkBorrowRegister } from './borrowRegister.js';
@@ -9,6 +9,8 @@ import { scanCleanRoom } from './cleanRoom.js';
 import { auditLicenses } from './licenseScan.js';
 import { auditBuiltinAssets, type AssetAuditResult } from '../agents/assetAudit.js';
 import { loadAgentConfig } from '../agents/agentConfig.js';
+import { loadAdvancedConfig } from '../advanced/advancedConfig.js';
+import { auditAdvancedCompliance, type AdvancedComplianceAudit } from '../advanced/licenseAudit.js';
 
 export interface ComplianceReport {
   ok: boolean;
@@ -21,6 +23,7 @@ export interface ComplianceReport {
     versionPin: ReturnType<typeof verifyPin>;
     patchScope: ReturnType<typeof checkPatchScope>;
     builtinAssets: AssetAuditResult;
+    advancedAudit: AdvancedComplianceAudit;
     env: { ok: boolean; violations: string[]; telemetryDisabled: boolean };
   };
 }
@@ -44,6 +47,19 @@ export function runComplianceCheck(root: string, env: NodeJS.ProcessEnv = proces
       return { ok: false, scanned: 0, hits: [{ file: 'harness/plugins/agents.json', why: '内置资产配置强校验未通过' }] };
     }
   })();
+  // M5 高级能力默认不加载 / 出网总闸关闭 / SDK 单独许可审计，作为每期合并门禁的一部分。
+  const advancedAudit: AdvancedComplianceAudit = (() => {
+    const empty: AdvancedComplianceAudit = {
+      ok: true, scanned: 0, problems: [], entries: 0, blocked: 0,
+      sdkSeparateAudit: true, defaultDisabled: true, outboundDisabled: true,
+    };
+    if (!fs.existsSync(path.join(root, 'harness', 'plugins', 'advanced.json'))) return empty;
+    try {
+      return auditAdvancedCompliance(loadAdvancedConfig(root), readAdvancedCapabilities(root));
+    } catch (e) {
+      return { ...empty, ok: false, problems: [`配置强校验未通过：${(e as Error).message}`] };
+    }
+  })();
   // 遥测关闭是工程配置事实：运行时变量、版本组合清单与 profile patch 三处一致即可，
   // 不要求执行门禁的 shell 恰好导出该变量。
   const runtimeTelemetry = (() => {
@@ -65,6 +81,7 @@ export function runComplianceCheck(root: string, env: NodeJS.ProcessEnv = proces
     ...cleanRoom.hits.map((h) => `[资产] ${h.file}：${h.why}`),
     ...builtinAssets.hits.map((h) => `[资产] ${h.file}：${h.why}`),
     ...licenses.problems.map((p) => `[许可] ${p}`),
+    ...advancedAudit.problems.map((p) => `[高级能力] ${p}`),
     ...versionPin.problems.map((p) => `[版本] ${p}`),
     ...patchScope.problems.map((p) => `[patch] ${p}`),
     ...envCheck.violations.map((v) => `[环境] 前缀违规：${v}`),
@@ -72,7 +89,8 @@ export function runComplianceCheck(root: string, env: NodeJS.ProcessEnv = proces
   if (!telemetryDisabled) problems.push('[环境] DSH_TELEMETRY_DISABLED 未设为 1');
 
   let errCode: 0 | ErrorCode = 0;
-  if (borrowRegister.problems.length || cleanRoom.hits.length || builtinAssets.hits.length || licenses.problems.length) errCode = 'BORROW_REGISTER_MISSING';
+  if (borrowRegister.problems.length || cleanRoom.hits.length || builtinAssets.hits.length
+    || licenses.problems.length || advancedAudit.problems.length) errCode = 'BORROW_REGISTER_MISSING';
   else if (versionPin.problems.length) errCode = 'DSH_VERSION_MISMATCH';
   else if (patchScope.problems.length) errCode = 'PATCH_SCOPE_UNDOCUMENTED';
   else if (problems.length) errCode = 'INVALID_ARGUMENT';
@@ -81,6 +99,6 @@ export function runComplianceCheck(root: string, env: NodeJS.ProcessEnv = proces
     ok: problems.length === 0 && errCode === 0,
     errCode,
     problems,
-    checks: { borrowRegister, cleanRoom, licenses, versionPin, patchScope, builtinAssets, env: { ...envCheck, telemetryDisabled } },
+    checks: { borrowRegister, cleanRoom, licenses, versionPin, patchScope, builtinAssets, advancedAudit, env: { ...envCheck, telemetryDisabled } },
   };
 }

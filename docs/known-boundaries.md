@@ -29,3 +29,12 @@ dsh 客户端不发布共享 `ctx.mcp`，只有 `ctx.mcpManager`；MCP 服务器
 
 `ctx.skills` 四级优先级只做单层发现，不支持递归通配；`skills/change` 不带 diff，消费方须自行 `snapshot()` 重取。
 子代理工具面强制剔除全局自管理类工具，协作状态插件按 scope 生效。
+
+## 高级能力（M5 默认不加载、可裁剪）
+
+八项能力按价值顺序登记在 `harness/plugins/advanced.json`，`advancedCapabilities` patch 默认
+`enabled: []` + `network: disabled`；启用单项须显式 enabled、许可审计非 blocked、出网面放行，
+缺一返回 `ADVANCED_CAPABILITY_NOT_ENABLED` / `ADVANCED_LICENSE_PENDING` / `ADVANCED_OUTBOUND_DISABLED`。
+ffmpeg / Python venv / OfficeCLI 类二进制与微信桥 SDK 未引入、许可未核实、审计 `blocked`；
+八个 executor 均为本地确定性 seam，不出网、不创建监听、不调用模型。
+详见 `docs/m5-advanced-plugins.md` 与 `docs/advanced-license-audit.md`。

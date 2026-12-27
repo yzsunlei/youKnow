@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "advanced-state-1",
+  "type": "object",
+  "required": ["capabilityId", "status", "network", "licenseAudit", "localOnly"],
+  "properties": {
+    "capabilityId": { "type": "string" },
+    "status": { "type": "string" },
+    "network": { "type": "string" },
+    "licenseAudit": { "type": "string" },
+    "localOnly": { "type": "boolean" },
+    "detail": { "type": "string" }
+  }
+}

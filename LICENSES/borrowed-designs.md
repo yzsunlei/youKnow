@@ -22,6 +22,9 @@
 | D14 | `ctx.skills` 宿主层 + scope 层四级优先级本地发现 | DeepSeek Harness 0.2.2-rc.5（MIT） | skills provider / `skills/change` 概念 | `electron/src/agents/skillDiscovery.ts` | 否 |
 | D15 | `ctx.mcpManager` 每服务器一个连接插件 | DeepSeek Harness 0.2.2-rc.5（MIT） | MCP 服务器连接插件概念 | `electron/src/agents/mcpManager.ts` | 否 |
 | D16 | 子代理工具面收敛与协作状态插件按 scope 生效 | DeepSeek Harness 0.2.2-rc.5（MIT） | `SubagentActivation` / Goal-Todo-Plan 状态插件概念 | `electron/src/agents/subagentGuard.ts` | 否 |
+| D17 | 高级能力按价值排序、独立可开关且可整体裁剪的插件化组织 | Reviva 1.5.2（设计概念） | 高级能力分期与可裁剪插件概念 | `electron/src/advanced/capabilityRuntime.ts`、`harness/plugins/advanced.json` | 否 |
+| D18 | 本地网关（OpenAI / Responses 兼容）仅绑本机地址、出网面明确且可关闭 | Reviva 1.5.2（设计概念） | 本地网关与出网面概念 | `electron/src/advanced/networkBoundary.ts` | 否 |
+| D19 | 成长画像与应用自管理工具只用本机业务库与会话派生数据 | Reviva 1.5.2（设计概念） | 画像 / 自管理工具概念 | `electron/src/advanced/growthProfile.ts`、`electron/src/advanced/selfManage.ts` | 否 |
 
 ## 许可备忘
 
@@ -34,5 +37,8 @@
   编号不跳号、不复用。
 - M4 模块 07 追加 D13–D16（自定义 Agent/Skill 配置、`ctx.skills` 四级优先级发现、`ctx.mcpManager` 每服务器连接插件、
   子代理工具面收敛）；内置 Agent / Skill 资产均为自制，`compliance:check` 新增内置资产来源门禁。
-  后续期次从 D17 起，追加时须同步 `NOTICE` 与 `compliance:check`。
+  M5 模块 08 追加 D17–D19（高级能力可裁剪插件化组织、本地网关仅本机绑定与可关闭出网面、
+  成长画像与自管理只用本机数据）；八项能力默认不加载、二进制 / SDK 均未引入，
+  `compliance:check` 新增高级能力默认不加载 / 出网总闸 / SDK 单独审计门禁。
+  后续期次从 D20 起，追加时须同步 `NOTICE` 与 `compliance:check`。
 - 借鉴登记起号规则（D12 待拍板项）：新工程重新编号 D01…，本表已按此执行。

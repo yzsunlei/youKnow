@@ -1,0 +1,92 @@
+{
+  "capabilities": [
+    {
+      "id": "document-office", "order": 1, "executor": "document-parse",
+      "plugins": ["doc-parse", "office-parse", "pdf-parse", "ocr-fallback"],
+      "skills": ["advanced-operations"], "network": "none",
+      "binaries": ["officecli", "python-venv"], "licenseAudit": "la-01",
+      "stateSchema": "advanced-state-1"
+    },
+    {
+      "id": "media-asr", "order": 2, "executor": "media-asr",
+      "plugins": ["media-probe", "audio-asr"],
+      "skills": ["advanced-operations"], "network": "none",
+      "binaries": ["ffmpeg", "python-venv"], "licenseAudit": "la-02",
+      "stateSchema": "advanced-state-1"
+    },
+    {
+      "id": "kbp-external", "order": 3, "executor": "kbp-query",
+      "plugins": ["kbp-http-query"],
+      "skills": ["advanced-operations"], "network": "outbound",
+      "binaries": [], "licenseAudit": "la-03",
+      "stateSchema": "advanced-state-1"
+    },
+    {
+      "id": "local-gateway", "order": 4, "executor": "gateway-serve",
+      "plugins": ["local-gateway-serve"], "bind": "127.0.0.1",
+      "skills": ["advanced-operations"], "network": "localhost",
+      "binaries": [], "licenseAudit": "la-04",
+      "stateSchema": "advanced-state-1"
+    },
+    {
+      "id": "url-import", "order": 5, "executor": "url-import",
+      "plugins": ["url-fetch"],
+      "skills": ["advanced-operations"], "network": "outbound",
+      "binaries": [], "licenseAudit": "la-05",
+      "stateSchema": "advanced-state-1"
+    },
+    {
+      "id": "growth-profile", "order": 6, "executor": "profile-build",
+      "plugins": ["growth-profile-build"],
+      "skills": ["advanced-operations"], "network": "none",
+      "binaries": [], "licenseAudit": "la-06",
+      "stateSchema": "advanced-state-1"
+    },
+    {
+      "id": "app-selfmanage", "order": 7, "executor": "selfmanage-apply",
+      "plugins": ["settings-get", "settings-set", "tool-visibility", "app-status", "agent-list"],
+      "skills": ["advanced-operations"], "network": "none",
+      "binaries": [], "licenseAudit": "la-07",
+      "stateSchema": "advanced-state-1"
+    },
+    {
+      "id": "wechat-bridge", "order": 8, "executor": "wechat-bridge",
+      "plugins": ["wechat-bridge-connect"],
+      "skills": ["advanced-operations"], "network": "outbound",
+      "binaries": ["wechat-sdk"], "licenseAudit": "la-08",
+      "stateSchema": "advanced-state-1"
+    }
+  ],
+  "executors": [
+    "document-parse", "media-asr", "kbp-query", "gateway-serve",
+    "url-import", "profile-build", "selfmanage-apply", "wechat-bridge"
+  ],
+  "networkModes": ["none", "localhost", "outbound"],
+  "bindAllowlist": ["127.0.0.1", "::1"],
+  "stateSchemas": ["advanced-state-1"],
+  "binaryAssets": [
+    { "id": "officecli", "kind": "binary", "packaging": "未引入", "license": "未核实", "redistribution": "禁止随包分发", "requiredBy": ["document-office"] },
+    { "id": "python-venv", "kind": "binary", "packaging": "未引入", "license": "未核实", "redistribution": "禁止随包分发", "requiredBy": ["document-office", "media-asr"] },
+    { "id": "ffmpeg", "kind": "binary", "packaging": "未引入", "license": "未核实", "redistribution": "禁止随包分发", "requiredBy": ["media-asr"] },
+    { "id": "wechat-sdk", "kind": "sdk", "packaging": "未引入", "license": "未核实", "redistribution": "禁止随包分发", "requiredBy": ["wechat-bridge"] }
+  ],
+  "licenseAudit": [
+    { "id": "la-01", "capability": "document-office", "component": "officecli", "kind": "binary", "status": "blocked", "separateAudit": false, "conclusion": "Office 转换类二进制未引入、许可未核实、未取得再分发授权，不允许启用" },
+    { "id": "la-02", "capability": "media-asr", "component": "ffmpeg", "kind": "binary", "status": "blocked", "separateAudit": false, "conclusion": "音视频解码与 ASR 依赖的二进制未引入，许可与再分发义务未核实，不允许启用" },
+    { "id": "la-03", "capability": "kbp-external", "component": "custom-http", "kind": "network", "status": "blocked", "separateAudit": false, "conclusion": "自定义 HTTP 出网面未核定，出网总闸默认关闭，不允许启用" },
+    { "id": "la-04", "capability": "local-gateway", "component": "loopback", "kind": "network", "status": "blocked", "separateAudit": false, "conclusion": "本地网关仅允许绑本机地址且可完全关闭，未启用前不产生监听" },
+    { "id": "la-05", "capability": "url-import", "component": "http-fetch", "kind": "network", "status": "blocked", "separateAudit": false, "conclusion": "URL 导入出网面未核定，出网总闸默认关闭，不允许启用" },
+    { "id": "la-06", "capability": "growth-profile", "component": "local-db", "kind": "local", "status": "not-required", "separateAudit": false, "conclusion": "只用本机业务库与会话派生数据，不引入第三方资产、不上传" },
+    { "id": "la-07", "capability": "app-selfmanage", "component": "local-settings", "kind": "local", "status": "not-required", "separateAudit": false, "conclusion": "只改本工程配置与 settings 表，不引入第三方资产" },
+    { "id": "la-08", "capability": "wechat-bridge", "component": "wechat-sdk", "kind": "sdk", "status": "blocked", "separateAudit": true, "conclusion": "微信桥 SDK 单独许可审计：未引入、许可条款与再分发义务未取得书面结论，未通过前不加载" }
+  ],
+  "growthProfile": {
+    "dataSources": ["usage_daily", "notes", "session_index", "artifacts"],
+    "forbiddenLabels": ["人格", "性格", "疾病", "诊断", "心理", "情绪障碍", "医疗"],
+    "upload": false
+  },
+  "selfManage": {
+    "settingsKeys": ["theme", "appearance", "preferences", "tool-visibility", "workspace"],
+    "forbiddenTargets": ["harness/VERSION", "cordis.patch.yml", "dsh-core", "profile-executable", "node_modules"]
+  }
+}

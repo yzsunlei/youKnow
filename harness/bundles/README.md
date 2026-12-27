@@ -10,5 +10,8 @@ patch 为**整块覆盖而非深合并**，变更覆盖范围须在 `docs/patch-
   三档启用与默认档由 `wikiTiers` patch 整块决定。
 - `agent-ecosystem`：M4 自定义 Agent / Skill 索引 / MCP 连接插件 / Subagent 协作状态插件所属 bundle；
   配置在 `harness/plugins/agents.json`，能力挂载与默认 scope 由 `agentEcosystem` patch 整块决定。
+- `advanced-plugins`：M5 八项高级能力所属 bundle，**默认不挂载、可整体裁剪**；能力清单与许可审计条目在
+  `harness/plugins/advanced.json`，启用清单与出网总闸由 `advancedCapabilities` patch 整块决定（`enabled: []` / `network: disabled`）。
+  未启用时不得成为 03–07 的依赖，也不产生额外进程、端口与出网面。
 
 新增 bundle 只加配置，不改外层运行时分支。

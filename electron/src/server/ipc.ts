@@ -12,6 +12,8 @@ export const IPC_DOMAINS = {
   wiki: ['search', 'propose', 'decide', 'list', 'audit'],
   /** 07 的 health / skills / mcp / invoke 为本模块内新增动作，不引入新域。 */
   agents: ['save', 'list', 'health', 'skills', 'mcp', 'invoke'],
+  /** 08 只读清单 / 能力调用 / 健康检查；默认不加载能力，开放域本身不产生进程 / 端口 / 出网。 */
+  advanced: ['list', 'invoke', 'health'],
   settings: ['get', 'set'],
   usage: ['summary'],
   /** 03 模型配置面板专用域：配置与凭据分离，返回值恒不含 Key。 */
@@ -37,6 +39,9 @@ export const M3_ENABLED_DOMAINS: readonly IpcDomain[] = [...M2_ENABLED_DOMAINS, 
 
 /** M4 开放 Agent 生态域；能力挂载与默认 scope 在 agentEcosystem patch 层，不写能力分支。 */
 export const M4_ENABLED_DOMAINS: readonly IpcDomain[] = [...M3_ENABLED_DOMAINS, 'agents'];
+
+/** M5 开放高级能力只读清单 / 调用 / 健康检查域；八项能力是否加载由 advancedCapabilities patch 决定，默认全不加载。 */
+export const M5_ENABLED_DOMAINS: readonly IpcDomain[] = [...M4_ENABLED_DOMAINS, 'advanced'];
 
 /** 主进程 → 渲染进程的事件通道白名单；单通道流式，不引入独立 WebSocket 服务。 */
 export const EVENT_CHANNELS = [

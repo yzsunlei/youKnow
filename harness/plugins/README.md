@@ -16,6 +16,8 @@
 | `prompts/creation.json` | 自制提示词版本，只追加；`prompt_versions` 表可重放历史任务 |
 | `wiki.json` | M3 检索 / 提案 / 审计工具清单、`tiers` 三档挂载组合、`executors` 查表名、`skills` 手册索引、`riskRules` 高风险规则 |
 | `agents.json` | M4 生态配置：`capabilities` / `skillScopes` 四级优先级 / `builtinAgents` 自制内置 Agent / `skills` / `mcpServers` 每服务器连接插件 / `mcpUnsupported` / `subagent` 工具面剔除 / `healthChecks` / `executors` 查表名 |
+| `advanced.json` | M5 八项高级能力清单（价值顺序 / `ctx.tools` 插件 / 必要 Skill / `network` 出网面 / `bind` 本机绑定 / `binaries` / `licenseAudit` 条目 / `stateSchema`）、`executors` 查表名、二进制与 SDK 许可审计结论、成长画像与自管理边界 |
+| `advanced/advanced-state-1.json` | M5 能力状态 Schema（`advanced-state-1`）；不与 M2 产物 Schema 混用，状态输出走严格校验 |
 | `skills/*.md` | 自制操作手册，供 `ctx.skills` 登记到 `skill_index`；只写纪律，不写页面、不复制内置资产 |
 
 ## 扩展纪律（M2 首批 3 个）
@@ -43,3 +45,13 @@
 `checkPatchScope()` 逐键比对覆盖表；`docs/mcp-gaps.md` 登记 MCP 不支持项。
 新增一个同类 Agent / skill / MCP 服务器只改配置 + 自制提示词 + 自制手册，外层运行时代码零改动；
 `tests/agents-config.test.ts` 用这套流程做扩展验证用例。
+
+## 扩展纪律（M5 高级能力，默认不加载）
+
+八项能力按价值顺序登记在 `advanced.json`，每项声明一个 `executor` 名、一组 `ctx.tools` 插件、必要 Skill、
+`network` 出网面、可选 `bind` 本机绑定、依赖的二进制与 `licenseAudit` 条目、`stateSchema`。
+`cordis.patch.yml` 的 `advancedCapabilities` 整块用 `enabled` / `deny` / `network` 决定启用清单与出网总闸，
+**默认 `enabled: []`、`network: disabled`，不加载任何插件、不产生进程 / 端口 / 出网请求**。
+每项启用须同时满足显式 `enabled`、许可审计 `approved`、出网面放行，三者缺一返回明确错误码不静默退化。
+`docs/advanced-license-audit.md` 是二进制 / SDK 与微信桥单独许可审计清单；`NOTICE` 同步登记。
+`tests/advanced-config.test.ts` 用「只加配置 + patch 放行」做扩展验证用例，运行时 executor 查表零改动。

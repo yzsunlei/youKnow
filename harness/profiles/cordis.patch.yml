@@ -23,3 +23,9 @@ agentEcosystem:
   enabled: [builtin-agents, skill-discovery, mcp-manager, subagent, health]
   default: project-agents
   deny: []
+# M5 高级能力默认全部不加载，出网总闸默认关闭；每项须 patch 显式 enabled + 许可审计 approved + 出网面放行，
+# 三者缺一不加载。八项能力的顺序 / executor / 二进制 / 审计条目在 harness/plugins/advanced.json，运行时按 id 查表。
+advancedCapabilities:
+  enabled: []
+  deny: []
+  network: disabled

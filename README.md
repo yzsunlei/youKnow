@@ -14,7 +14,7 @@
 | M2 | 创作工具首批 3 个（测验 / 闪卡 / 思维导图） | 模块 05 已落地（见 `docs/m2-creation-tools.md`）；后续批次按配置扩展 |
 | M3 | Wiki 知识库与提案制 | 模块 06 已落地（见 `docs/m3-wiki-proposal.md`）；三档检索 / 提案审核 / 只读审计可用 |
 | M4 | Agent 生态与扩展 | 模块 07 已落地（见 `docs/m4-agent-ecosystem.md`、`docs/mcp-gaps.md`）；自定义 Agent / 四级 Skill 发现 / MCP 连接插件 / 子代理工具面收敛可用 |
-| M5 | 高级能力插件（可选、可裁剪） | 未启动 |
+| M5 | 高级能力插件（可选、可裁剪） | 模块 08 已落地（见 `docs/m5-advanced-plugins.md`、`docs/advanced-license-audit.md`）；**八项能力默认不加载**，二进制 / SDK 许可审计未通过不加载 |
 | M6 | 打磨与正式发行 | 未启动 |
 
 M0 Go 拍板后按「实现 → 自测 → 提交」逐模块推进 M1；Go 是决策授权，不等于未验证实机项自动通过。
@@ -30,7 +30,7 @@ M0 Go 拍板后按「实现 → 自测 → 提交」逐模块推进 M1；Go 是�
 | `system:doctor` / 版本组合清单 | 可用（模块 01） |
 | dsh 钉版本校验 / stdio JSON-RPC 驱动 | 可用（模块 02，未接真实 dsh 进程） |
 | 审批桥接 / 取消守卫 / 会话日志交接 | 可用（模块 02） |
-| 借鉴登记 D01–D16 / clean-room 门禁 / 内置资产来源审计 / 许可审计 / 三层防线 | 可用（模块 09 + 03/04 追加 D06–D08、05 追加 D09、06 追加 D10–D12、07 追加 D13–D16） |
+| 借鉴登记 D01–D19 / clean-room 门禁 / 内置资产来源审计 / 许可审计 / 三层防线 | 可用（模块 09 + 03/04 追加 D06–D08、05 追加 D09、06 追加 D10–D12、07 追加 D13–D16、08 追加 D17–D19） |
 | 对话工作台：五个 `chat:*` 通道、单 Agent 生命周期、会话事件溯源 | 可用（模块 03） |
 | `agent:chunk` 单通道流式、自研 Vue 组件族、模型配置面板 | 可用（模块 03） |
 | `model_calls` / `usage_daily` / `usage:summary` | 可用（模块 03） |
@@ -53,10 +53,18 @@ M0 Go 拍板后按「实现 → 自测 → 提交」逐模块推进 M1；Go 是�
 | 子代理工具面强制剔除全局自管理类工具、协作状态插件按 scope 生效 | 可用（模块 07） |
 | `agents:save/list/health/skills/mcp/invoke` 与内置资产来源门禁 | 可用（模块 07） |
 | `agentEcosystem` patch 整块控制能力挂载与默认 scope | 可用（模块 07） |
+| 八项高级能力按价值顺序登记、独立开关、状态 Schema 与 `ctx.tools` 插件清单 | 可用（模块 08，配置驱动；`advancedExecutorIds()` 查表） |
+| `advancedCapabilities` patch：`enabled` 默认空、`network: disabled` 出网总闸 | 可用（模块 08，默认不加载任何插件、无进程 / 端口 / 出网请求） |
+| 二进制 / SDK 与微信桥单独许可审计清单、未通过不加载 | 可用（模块 08，见 `docs/advanced-license-audit.md`） |
+| 本地网关仅绑本机地址、可完全关闭且不残留监听 | 可用（模块 08，配置约束 + 本地 seam，不创建真实监听） |
+| 成长画像只用本机业务库计数、无禁用标签、不上传；自管理只写 `settings` 白名单 | 可用（模块 08） |
+| 文档 / Office / OCR、音视频 ASR、KBP / URL 导入 / 微信桥等实际能力 | **未启用**（默认裁剪，二进制 / SDK 许可审计未通过，不伪装已交付） |
 | 与真实模型的一次端到端对话 | 未验证（需真实 dsh 进程与用户自配 provider） |
 | 真实外部渲染服务 / 真实内置 Agent 调用 | 未验证（M2 走本地 executor seam，断网可用） |
 | 语义 / 向量检索、真实模型参与的语义审计 | 未实现（M3 为本地确定性核对，见 `docs/m3-wiki-proposal.md`） |
 | 真实 MCP HTTP/SSE 网络调用、真实 dsh Subagent / Compaction 进程、AI 生成 Skill 的真实模型调用 | 未验证（M4 走本地确定性 seam，断网可用，见 `docs/m4-agent-ecosystem.md`） |
+| ffmpeg / Python venv / OfficeCLI 类二进制打包与 Windows 逐项验证、微信桥 SDK 许可审计通过 | **未做**（M5 逐项登记为未引入 / blocked，见 `docs/advanced-license-audit.md`） |
+| KBP 自定义 HTTP、本地网关真实监听、URL 导入、微信桥等出网能力的真实调用 | **未启用**（出网总闸默认关闭，见 `docs/m5-advanced-plugins.md`） |
 
 ## 已知安全缺口（如实披露）
 

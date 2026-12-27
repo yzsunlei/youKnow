@@ -1,7 +1,7 @@
 /** 按域注册 IPC；本文件只做装配，不写业务逻辑。 */
 import { ipcMain } from 'electron';
 import type { DbLike } from '../../../../electron/src/db/connection.js';
-import { IpcRegistry, M4_ENABLED_DOMAINS } from '../../../../electron/src/server/ipc.js';
+import { IpcRegistry, M5_ENABLED_DOMAINS } from '../../../../electron/src/server/ipc.js';
 import { registerSystemDomain } from '../../../../electron/src/server/doctorHandlers.js';
 import { registerComplianceDomain } from '../../../../electron/src/compliance/handlers.js';
 import { createChatContext, registerChatDomain, registerUsageDomain } from '../../../../electron/src/chat/handlers.js';
@@ -12,13 +12,15 @@ import { createWikiContext } from '../../../../electron/src/wiki/wikiService.js'
 import { contextPackForChat, registerWikiDomain } from '../../../../electron/src/wiki/handlers.js';
 import { createAgentContext } from '../../../../electron/src/agents/agentService.js';
 import { registerAgentsDomain } from '../../../../electron/src/agents/handlers.js';
+import { createAdvancedContext } from '../../../../electron/src/advanced/advancedService.js';
+import { registerAdvancedDomain } from '../../../../electron/src/advanced/handlers.js';
 
 export function createIpcRegistry(
   db: DbLike,
   options: { emit?: (event: string, payload: unknown) => void; root?: string } = {},
 ): IpcRegistry {
   const root = options.root ?? process.cwd();
-  const registry = new IpcRegistry({ enabledDomains: M4_ENABLED_DOMAINS });
+  const registry = new IpcRegistry({ enabledDomains: M5_ENABLED_DOMAINS });
   registerSystemDomain(registry);
   registerComplianceDomain(registry, root);
 
@@ -41,6 +43,10 @@ export function createIpcRegistry(
 
   const artifacts = createArtifactContext(db, { root, emit: options.emit });
   registerArtifactsDomain(registry, artifacts);
+
+  // 08 最后装配：默认 advancedCapabilities.enabled 为空，仅登记 guard 拒绝，不加载任何插件。
+  const advanced = createAdvancedContext(db, { root });
+  registerAdvancedDomain(registry, advanced);
   return registry;
 }
 
