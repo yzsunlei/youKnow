@@ -12,6 +12,8 @@ export const IPC_DOMAINS = {
   agents: ['save', 'list'],
   settings: ['get', 'set'],
   usage: ['summary'],
+  /** 03 模型配置面板专用域：配置与凭据分离，返回值恒不含 Key。 */
+  providers: ['save', 'list'],
 } as const;
 
 export type IpcDomain = keyof typeof IPC_DOMAINS;
@@ -19,6 +21,15 @@ export type IpcChannel = `${IpcDomain}:${string}`;
 
 /** M0 已开放的域；其它域返回 NOT_ENABLED，不抛未捕获异常。 */
 export const M0_ENABLED_DOMAINS: readonly IpcDomain[] = ['system', 'compliance'];
+
+/** M1 开放对话工作台与用量查询；资料 / 笔记等域按各自里程碑开放。 */
+export const M1_ENABLED_DOMAINS: readonly IpcDomain[] = [...M0_ENABLED_DOMAINS, 'chat', 'usage', 'providers'];
+
+/** 主进程 → 渲染进程的事件通道白名单；单通道流式，不引入独立 WebSocket 服务。 */
+export const EVENT_CHANNELS = [
+  'agent:chunk', 'approval:asked', 'approval:decided', 'artifact:ready', 'session:synced', 'compliance:alert',
+] as const;
+export type EventChannel = (typeof EVENT_CHANNELS)[number];
 
 export type Handler = (payload: unknown) => unknown | Promise<unknown>;
 
@@ -70,8 +81,9 @@ export interface PreloadApi {
 
 export function createPreloadApi(
   invokeRaw: (channel: string, payload?: unknown) => unknown | Promise<unknown>,
+  subscribeRaw?: (event: string, listener: (payload: unknown) => void) => () => void,
 ): PreloadApi {
-  return {
+  const api: PreloadApi = {
     invoke: async (channel, payload) => {
       try {
         const result = await invokeRaw(channel, payload);
@@ -81,6 +93,13 @@ export function createPreloadApi(
       }
     },
   };
+  if (subscribeRaw) {
+    api.on = (event, listener) => {
+      if (!(EVENT_CHANNELS as readonly string[]).includes(event)) return () => {};
+      return subscribeRaw(event, listener);
+    };
+  }
+  return api;
 }
 
 /** 校验暴露的 API 面不含越权能力。 */

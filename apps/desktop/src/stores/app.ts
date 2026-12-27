@@ -5,6 +5,7 @@ declare global {
   interface Window {
     youknow?: {
       invoke(channel: string, payload?: unknown): Promise<{ errCode: 0 | string; errMsg: string; data: unknown }>;
+      on?(event: string, listener: (payload: unknown) => void): () => void;
     };
   }
 }
@@ -32,5 +33,10 @@ export const useAppStore = defineStore('app', () => {
     return res.data;
   }
 
-  return { error, doctor, clearError, invoke };
+  /** 事件通道订阅：只能是 preload 白名单内的事件名，非白名单返回空 unsubscribe。 */
+  function on(event: string, listener: (payload: unknown) => void): () => void {
+    return window.youknow?.on?.(event, listener) ?? (() => {});
+  }
+
+  return { error, doctor, clearError, invoke, on };
 });

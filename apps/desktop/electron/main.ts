@@ -9,6 +9,9 @@ import { createRepositories } from '../../../electron/src/db/repositories.js';
 import { createLogger } from '../../../electron/src/server/logger.js';
 import { attachIpc, createIpcRegistry } from './ipc/index.js';
 
+/** 事件推送在 window 装配阶段绑定到具体窗口；ipc 阶段先持有可替换的转发函数。 */
+let emitEvent: (event: string, payload: unknown) => void = () => {};
+
 async function main(): Promise<void> {
   await app.whenReady();
   await assemble({
@@ -34,7 +37,8 @@ async function main(): Promise<void> {
       registry.register('repositories', createRepositories(db));
     },
     ipc: (registry) => {
-      registry.register('ipc', createIpcRegistry());
+      const db = registry.get<ReturnType<typeof createConnection>>('db');
+      registry.register('ipc', createIpcRegistry(db, { emit: (event, payload) => emitEvent(event, payload) }));
       attachIpc(registry.get<ReturnType<typeof createIpcRegistry>>('ipc'));
     },
     window: () => {
@@ -48,6 +52,7 @@ async function main(): Promise<void> {
           sandbox: true,
         },
       });
+      emitEvent = (event, payload) => win.webContents.send(event, payload);
       void win.loadFile(path.join(__dirname, '..', 'index.html'));
     },
   });

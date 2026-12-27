@@ -11,10 +11,12 @@
 | D03 | 工具面分层过滤 | Reviva 1.5.2（设计概念） | `toolSelection.js` 概念 | `electron/src/bridge/pluginRegistry.ts`（已审查插件 + 三段 waterfall） | 否 |
 | D04 | 审批中断与恢复 | DeepSeek Harness 0.2.2-rc.5（MIT）／Reviva 1.5.2（设计概念） | `ctx.approval` 概念 | `electron/src/bridge/approvalBridge.ts`、`electron/src/compliance/threeLayerDefense.ts` | 否 |
 | D05 | 事件溯源留痕（仅追加日志为会话真源） | DeepSeek Harness 0.2.2-rc.5（MIT） | `SessionEvent` / JSONL provider 概念 | `electron/src/bridge/sessionLogSync.ts`（概念层，非代码复制） | 否 |
+| D06 | 工作台布局（图标栏 / 侧栏 / 主区 / 右栏） | Reviva 1.5.2（设计概念） | 工作台外壳形态 | `apps/desktop/src/components/WorkbenchLayout.vue` | 否 |
+| D07 | 学习台三栏与步骤时间线形态 | Reviva 1.5.2（设计概念） | 学习台视图概念 | `apps/desktop/src/components/chat/StepTimeline.vue` | 否 |
 
 ## 许可备忘
 
 - **DeepSeek Harness 0.2.2-rc.5**：MIT，开发者预览版、无 GA 稳定版、未经安全审计；本工程经 `harness/VERSION` 钉版本 + 校验和，以独立进程接入，不修改上游源码。
 - **Reviva 1.5.2**：AGPL-3.0 + 商业授权双授权。本工程**不**引入其源码、依赖、vendored 目录、内置资产（PROMPT、config、PPT 模板与动画素材、officecli、内置 Python、`docs/images`）、品牌与商标；上表仅登记设计概念，落点均为 clean-room 自研。
-- 后续期次追加登记从 D06 起（M1：工作台布局、学习台三栏与步骤时间线、检索→上下文包→引用回指），须同步 `NOTICE` 与 `compliance:check`。
+- M1 已追加 D06 / D07；D08「检索→上下文包→引用回指（简化版）」由模块 04 落地时登记，须同步 `NOTICE` 与 `compliance:check`。
 - 借鉴登记起号规则（D12 待拍板项）：新工程重新编号 D01…，本表已按此执行。
