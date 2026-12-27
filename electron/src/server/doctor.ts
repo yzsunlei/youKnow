@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync, type ExecFileSyncOptionsWithStringEncoding } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { checkEnv, readConfig, type EnvCheckResult } from './config.js';
 import { redact } from './logger.js';
@@ -11,6 +12,7 @@ export interface DoctorDeps {
   root?: string;
   nodeVersion?: string;
   pnpmVersion?: string | null;
+  pnpmProbe?: () => string | null;
   nativeCheck?: () => { available: boolean; detail: string };
   exists?: (p: string) => boolean;
 }
@@ -48,6 +50,30 @@ export function readRuntimeCombo(root: string): {
   };
 }
 
+/** 真实探测 pnpm 版本；未安装、执行超时或输出异常一律返回 null，不把假定写成结论。 */
+const defaultPnpmRunner = (cmd: string, args: string[]): string => {
+  const opts: ExecFileSyncOptionsWithStringEncoding = {
+    encoding: 'utf8', timeout: 8000, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'],
+  };
+  // Windows 下 pnpm 多为 .cmd/sh shim，直接 execFile 会 ENOENT/EINVAL；固定命令串经 cmd.exe 解析（无外部输入）。
+  if (process.platform === 'win32') {
+    return execFileSync('cmd.exe', ['/d', '/s', '/c', [cmd, ...args].join(' ')], opts);
+  }
+  return execFileSync(cmd, args, opts);
+};
+
+export function probePnpmVersion(
+  runner: (cmd: string, args: string[]) => string = defaultPnpmRunner,
+): string | null {
+  try {
+    const first = runner('pnpm', ['-v']).split(/\r?\n/)[0]?.trim() ?? '';
+    const matched = /^v?(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)/.exec(first);
+    return matched?.[1] ?? null;
+  } catch {
+    return null;
+  }
+}
+
 /** 读 harness/VERSION：`version=0.2.2-rc.5` + `sha256=...`（全项目唯一来源，由模块 02 产出）。 */
 export function readHarnessVersion(root: string): { version: string | null; checksum: string | null } {
   const file = path.join(root, 'harness', 'VERSION');
@@ -66,7 +92,9 @@ export function runDoctor(deps: DoctorDeps = {}): DoctorReport {
   const config = readConfig(env, root);
   const envCheck = checkEnv(env);
   const nodeVersion = deps.nodeVersion ?? process.version.replace(/^v/, '');
-  const pnpmVersion = deps.pnpmVersion === undefined ? null : deps.pnpmVersion;
+  const pnpmVersion = deps.pnpmVersion === undefined
+    ? (deps.pnpmProbe ?? probePnpmVersion)()
+    : deps.pnpmVersion;
   const dshInstalled = harness.version;
   const dshPinned = combo.dsh || '0.2.2-rc.5';
 

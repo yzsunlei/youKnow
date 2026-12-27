@@ -44,6 +44,7 @@
 ## 工程纪律
 
 - Node ≥ 24.9、全 ESM、TS strict、pnpm 11.28.5、Vitest；类型 / lint / 测试 / 构建顺序门禁。
+- 本机工具链（Node 24.9.0 + pnpm 11.28.5，独立目录免安装）与启用方式见 `docs/toolchain.md`；M0 Spike 结论见 `docs/m0-spike.md`。
 - 环境变量仅 `YOUKNOW_*`（例外：dsh 运行时 `DSH_*`），不用于业务配置。
 - 提交信息中文、一次一件事、带里程碑前缀 `[M0]`…`[M6]`。
 - 会话 / 留痕真源是 `SessionEvent` JSONL 日志；业务事实源只在 `youknow.db`；两者以 `session_index` 为唯一交接面，只存指针与指纹。

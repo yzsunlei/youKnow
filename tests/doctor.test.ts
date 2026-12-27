@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { readHarnessVersion, readRuntimeCombo, runDoctor } from '../electron/src/server/doctor.js';
+import { probePnpmVersion, readHarnessVersion, readRuntimeCombo, runDoctor } from '../electron/src/server/doctor.js';
 import { PINNED_SHA1, PINNED_SHA256 } from '../electron/src/bridge/versionPin.js';
 
 const dirs: string[] = [];
@@ -61,6 +61,25 @@ describe('system:doctor 环境诊断', () => {
     expect(r.problems.join(' ')).toContain('原生模块不可用');
     expect(r.problems.join(' ')).toContain('DSH_TELEMETRY_DISABLED');
     expect(r.ok).toBe(false);
+  });
+
+  it('未注入 pnpm 版本时执行真实探测，探测不到不谎报通过', () => {
+    const common = {
+      root: fixture(), env: baseEnv, nodeVersion: '24.9.0',
+      nativeCheck: () => ({ available: true, detail: 'ok' }),
+    };
+    expect(runDoctor({ ...common, pnpmProbe: () => '11.28.5' }).pnpm)
+      .toEqual({ current: '11.28.5', required: '11.28.5', ok: true });
+    const missing = runDoctor({ ...common, pnpmProbe: () => null });
+    expect(missing.pnpm.ok).toBe(false);
+    expect(missing.problems.join(' ')).toContain('pnpm 未安装');
+  });
+
+  it('probePnpmVersion 只接受规范版本号，噪声输出与执行异常返回 null', () => {
+    expect(probePnpmVersion(() => '11.28.5\n')).toBe('11.28.5');
+    expect(probePnpmVersion(() => 'v11.28.5')).toBe('11.28.5');
+    expect(probePnpmVersion(() => 'Preparing pnpm@11.28.5 ...')).toBeNull();
+    expect(probePnpmVersion(() => { throw new Error('ENOENT'); })).toBeNull();
   });
 
   it('readRuntimeCombo 与 readHarnessVersion 读取唯一来源', () => {
