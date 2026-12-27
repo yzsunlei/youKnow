@@ -1,6 +1,7 @@
 node_modules/
 dist/
 backup/*.sqlite
+backup/acl-probe/
 *.log
 .DS_Store
 .vite/
