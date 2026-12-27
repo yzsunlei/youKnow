@@ -9,15 +9,19 @@ import ApprovalCard from '../components/chat/ApprovalCard.vue';
 import ConversationGroups from '../components/chat/ConversationGroups.vue';
 import ModelConfigPanel from '../components/chat/ModelConfigPanel.vue';
 import UsageSummary from '../components/chat/UsageSummary.vue';
+import CitationList from '../components/chat/CitationList.vue';
 
 interface Chunk { sessionId: string; type: string; text?: string }
 interface Card { callId: string; name: string; args: unknown; result: unknown; status: 'pending' | 'done' }
 interface Step { seq: number; type: string; label: string; ts: number }
 interface Group { groupId: string; sessions: unknown[] }
 interface View { messages: unknown[]; toolCards: Card[]; steps: Step[]; eventCount: number; groups?: Group[] }
+interface Citation { sourceId: string; passageId: string; anchor: string; title: string; text: string }
 
 const store = useAppStore();
 const prompt = ref('');
+const citationQuery = ref('');
+const citations = ref<Citation[]>([]);
 const sessionId = ref('');
 const chunks = ref<Chunk[]>([]);
 const cards = ref<Card[]>([]);
@@ -38,7 +42,10 @@ async function refreshGroups(): Promise<void> {
 async function start(): Promise<void> {
   if (!prompt.value.trim()) return;
   chunks.value = [];
-  const res = await store.invoke('chat:start', { workspaceId: 'default', prompt: prompt.value });
+  const res = await store.invoke('chat:start', {
+    workspaceId: 'default', prompt: prompt.value,
+    ...(citationQuery.value.trim() ? { citationQuery: citationQuery.value.trim() } : {}),
+  });
   if (res && typeof res === 'object') {
     sessionId.value = (res as { sessionId: string }).sessionId;
     status.value = 'running';
@@ -71,6 +78,8 @@ async function replay(id: string): Promise<void> {
     events.value = v.eventCount;
     cards.value = v.toolCards;
     steps.value = v.steps;
+    const pack = v.toolCards.find((c) => c.callId === 'search-context')?.result as { citations?: Citation[] } | null;
+    citations.value = pack?.citations ?? [];
     if (Array.isArray(v.groups)) groups.value = v.groups;
   }
 }
@@ -105,7 +114,8 @@ onBeforeUnmount(() => { offChunk(); offSynced(); });
     </header>
 
     <div class="composer">
-      <input v-model="prompt" placeholder="提问…（资料与引用追问在 04 联调后可用）" @keyup.enter="start" />
+      <input v-model="prompt" placeholder="提问…" @keyup.enter="start" />
+      <input v-model="citationQuery" placeholder="引用检索词（可选）" />
       <button type="button" :disabled="status === 'running'" @click="start">发起</button>
       <button type="button" :disabled="!sessionId" @click="cancel">取消</button>
       <button type="button" :disabled="!sessionId" @click="resume()">继续</button>
@@ -123,6 +133,7 @@ onBeforeUnmount(() => { offChunk(); offSynced(); });
       <div>
         <h4>步骤时间线</h4>
         <StepTimeline :steps="steps" />
+        <CitationList :citations="citations" />
       </div>
       <div>
         <h4>会话分组与分支</h4>

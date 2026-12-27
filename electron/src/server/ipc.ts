@@ -5,7 +5,7 @@ export const IPC_DOMAINS = {
   system: ['doctor'],
   compliance: ['check'],
   chat: ['start', 'cancel', 'resume', 'fork', 'replay'],
-  source: ['import', 'list', 'remove'],
+  source: ['import', 'list', 'remove', 'search'],
   notes: ['save', 'list'],
   artifacts: ['run', 'list', 'preview'],
   wiki: ['search', 'propose', 'decide'],
@@ -22,8 +22,10 @@ export type IpcChannel = `${IpcDomain}:${string}`;
 /** M0 已开放的域；其它域返回 NOT_ENABLED，不抛未捕获异常。 */
 export const M0_ENABLED_DOMAINS: readonly IpcDomain[] = ['system', 'compliance'];
 
-/** M1 开放对话工作台与用量查询；资料 / 笔记等域按各自里程碑开放。 */
-export const M1_ENABLED_DOMAINS: readonly IpcDomain[] = [...M0_ENABLED_DOMAINS, 'chat', 'usage', 'providers'];
+/** M1 开放对话工作台、用量、模型配置、资料与笔记；其余域按各自里程碑开放。 */
+export const M1_ENABLED_DOMAINS: readonly IpcDomain[] = [
+  ...M0_ENABLED_DOMAINS, 'chat', 'usage', 'providers', 'source', 'notes',
+];
 
 /** 主进程 → 渲染进程的事件通道白名单；单通道流式，不引入独立 WebSocket 服务。 */
 export const EVENT_CHANNELS = [

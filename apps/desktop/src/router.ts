@@ -1,5 +1,7 @@
 import { createRouter, createWebHashHistory } from 'vue-router';
 import WorkbenchView from './views/WorkbenchView.vue';
+import SourceView from './views/SourceView.vue';
+import NotesView from './views/NotesView.vue';
 import NotEnabledView from './views/NotEnabledView.vue';
 
 /** 未开放期次视图统一走「尚未启用」，不抛未捕获异常。 */
@@ -7,6 +9,8 @@ export const router = createRouter({
   history: createWebHashHistory(),
   routes: [
     { path: '/', component: WorkbenchView },
+    { path: '/source', component: SourceView },
+    { path: '/notes', component: NotesView },
     { path: '/:pathMatch(.*)*', component: NotEnabledView },
   ],
 });

@@ -52,6 +52,8 @@ export interface ChatServiceDeps {
   emit?: (event: string, payload: unknown) => void;
   warn?: (message: string) => void;
   logPath?: (sessionId: string) => string;
+  /** 04 的上下文包 seam：带引用追问时注入，不在 03 里硬编码检索分支。 */
+  contextPackProvider?: (query: string, workspaceId: string) => unknown | Promise<unknown>;
 }
 
 interface SessionState {
@@ -149,11 +151,26 @@ export class ChatService {
     const state: SessionState = { header, log, streamText: '', streamReasoning: '', pendingSync: true };
     this.states.set(sessionId, state);
 
+    // 带引用追问：经 04 的上下文包 seam 构造，call/result 作为持久事实入日志（时序 §11.3）。
+    const citationQuery = typeof p.citationQuery === 'string' ? p.citationQuery.trim() : '';
+    let pack: unknown = null;
+    if (citationQuery && this.deps.contextPackProvider) {
+      pack = await this.deps.contextPackProvider(citationQuery, groupId);
+      if (pack) {
+        this.ingestKernelEvent(sessionId, {
+          type: 'tool-call', callId: 'search-context', name: 'search-context', args: { query: citationQuery },
+        });
+        this.ingestKernelEvent(sessionId, { type: 'tool-result', callId: 'search-context', result: pack });
+      }
+    }
+
     if (this.deps.driver) {
       const provider = typeof p.provider === 'string' ? p.provider : undefined;
       const descriptor = provider && this.deps.providers?.get(provider)
         ? this.deps.providers.descriptor(provider) : undefined;
-      await this.deps.driver.send('session/prompt', { prompt, ...(descriptor ? { llm: descriptor } : {}) });
+      await this.deps.driver.send('session/prompt', {
+        prompt, ...(descriptor ? { llm: descriptor } : {}), ...(pack ? { context: pack } : {}),
+      });
     }
     return { sessionId };
   }

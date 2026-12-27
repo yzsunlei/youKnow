@@ -5,6 +5,8 @@ import { IpcRegistry, M1_ENABLED_DOMAINS } from '../../../../electron/src/server
 import { registerSystemDomain } from '../../../../electron/src/server/doctorHandlers.js';
 import { registerComplianceDomain } from '../../../../electron/src/compliance/handlers.js';
 import { createChatContext, registerChatDomain, registerUsageDomain } from '../../../../electron/src/chat/handlers.js';
+import { createSourceNotesContext, registerSourceNotesDomains } from '../../../../electron/src/source/handlers.js';
+import { SEARCH_TOOL_ID } from '../../../../electron/src/source/retrieval.js';
 
 export function createIpcRegistry(
   db: DbLike,
@@ -13,7 +15,18 @@ export function createIpcRegistry(
   const registry = new IpcRegistry({ enabledDomains: M1_ENABLED_DOMAINS });
   registerSystemDomain(registry);
   registerComplianceDomain(registry);
-  const ctx = createChatContext(db, { emit: options.emit });
+
+  const sourceCtx = createSourceNotesContext(db);
+  registerSourceNotesDomains(registry, sourceCtx);
+
+  const ctx = createChatContext(db, {
+    emit: options.emit,
+    contextPackProvider: async (query, workspaceId) => {
+      // 04 的检索插件经 02 的 pluginRegistry 三段 waterfall 执行，03 不写检索分支。
+      const result = await sourceCtx.plugins.runWaterfall(SEARCH_TOOL_ID, { workspaceId }, { query, workspaceId });
+      return result.denied ? null : result.result;
+    },
+  });
   registerChatDomain(registry, ctx);
   registerUsageDomain(registry, db);
   return registry;

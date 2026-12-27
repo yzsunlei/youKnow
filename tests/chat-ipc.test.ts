@@ -21,9 +21,9 @@ function registry() {
 }
 
 describe('03 域装配与事件通道', () => {
-  it('M1 在 M0 基础上开放 chat / usage / providers', () => {
+  it('M1 在 M0 基础上开放 chat / usage / providers / source / notes', () => {
     expect(M0_ENABLED_DOMAINS).toEqual(['system', 'compliance']);
-    expect(M1_ENABLED_DOMAINS).toEqual(['system', 'compliance', 'chat', 'usage', 'providers']);
+    expect(M1_ENABLED_DOMAINS).toEqual(['system', 'compliance', 'chat', 'usage', 'providers', 'source', 'notes']);
     expect(EVENT_CHANNELS).toContain('agent:chunk');
   });
 
