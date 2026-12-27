@@ -11,7 +11,7 @@
 | --- | --- | --- |
 | M0 | 工程骨架、dsh 桥接、合规基线、Windows 可行性 Spike | **Go 已拍板**；实机证据与剩余项见 `docs/m0-spike.md` |
 | M1 | 对话工作台 + 资料 / 笔记 / 检索 + 首个可开源版本 | 模块 03 / 04 已落地并跑通 U1→U5 闭环（见 `docs/m1-chat-workspace.md`、`docs/m1-source-notes.md`） |
-| M2 | 创作工具首批 3 个（测验 / 闪卡 / 思维导图） | 未启动 |
+| M2 | 创作工具首批 3 个（测验 / 闪卡 / 思维导图） | 模块 05 已落地（见 `docs/m2-creation-tools.md`）；后续批次按配置扩展 |
 | M3 | Wiki 知识库与提案制 | 未启动 |
 | M4 | Agent 生态与扩展 | 未启动 |
 | M5 | 高级能力插件（可选、可裁剪） | 未启动 |
@@ -37,7 +37,13 @@ M0 Go 拍板后按「实现 → 自测 → 提交」逐模块推进 M1；Go 是�
 | 资料导入（md/txt/pdf 文本层）/ 内容哈希去重 / `SOURCE_PARSE_UNSUPPORTED` 边界 | 可用（模块 04） |
 | 笔记 `notes:save/list` 关联 session_id、独立于压缩 / fork | 可用（模块 04） |
 | `search-context` 检索插件 / 上下文包 / 引用回指 | 可用（模块 04） |
+| 创作工具插件框架：三段 waterfall + ToolGuard + 三形态 executor 查表 | 可用（模块 05） |
+| `artifacts:run/list/preview`、`artifact:ready`、产物 Schema 校验 | 可用（模块 05） |
+| `prompt_versions` 只追加与历史任务重放 | 可用（模块 05） |
+| 工具显隐 / 排序由 `toolVisibility` patch 整块控制 | 可用（模块 05） |
+| 自研 Vue 预览骨架与三个工具预览组件 | 可用（模块 05） |
 | 与真实模型的一次端到端对话 | 未验证（需真实 dsh 进程与用户自配 provider） |
+| 真实外部渲染服务 / 真实内置 Agent 调用 | 未验证（M2 走本地 executor seam，断网可用） |
 
 ## 已知安全缺口（如实披露）
 

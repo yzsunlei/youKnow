@@ -1,0 +1,63 @@
+{
+  "note": "创作工具清单（纯配置）。新增同类工具只加本文件一条 + schemas/ 一个产物 Schema + prompts/ 一个提示词版本，不改外层运行时分支。显隐与排序只由 harness/profiles/cordis.patch.yml 的 toolVisibility 整块控制。",
+  "forms": ["structured", "agent", "external"],
+  "tools": [
+    {
+      "id": "quiz",
+      "form": "structured",
+      "executor": "structured-json",
+      "schemaVersion": "quiz-1",
+      "promptPurpose": "quiz-generate",
+      "promptVersion": 1,
+      "preview": "quiz",
+      "dangerous": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "material": { "type": "string", "description": "生成所用的材料文本（本地资料切块或用户输入）" },
+          "count": { "type": "number", "description": "题目数量" },
+          "workspaceId": { "type": "string" }
+        },
+        "required": ["material"]
+      }
+    },
+    {
+      "id": "flashcards",
+      "form": "agent",
+      "executor": "builtin-agent",
+      "schemaVersion": "flashcards-1",
+      "promptPurpose": "flashcards-generate",
+      "promptVersion": 1,
+      "preview": "flashcards",
+      "dangerous": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "material": { "type": "string", "description": "生成所用的材料文本" },
+          "count": { "type": "number", "description": "卡片数量" },
+          "workspaceId": { "type": "string" }
+        },
+        "required": ["material"]
+      }
+    },
+    {
+      "id": "mindmap",
+      "form": "external",
+      "executor": "render-service",
+      "schemaVersion": "mindmap-1",
+      "promptPurpose": "mindmap-generate",
+      "promptVersion": 1,
+      "preview": "mindmap",
+      "dangerous": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "material": { "type": "string", "description": "生成所用的材料文本" },
+          "title": { "type": "string", "description": "导图根标题" },
+          "workspaceId": { "type": "string" }
+        },
+        "required": ["material"]
+      }
+    }
+  ]
+}

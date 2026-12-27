@@ -20,5 +20,9 @@
 | `telemetry` | `disabled` | 整块覆盖遥测开关 |
 | `sessionLogUpload` | `disabled` | 整块覆盖远端会话日志上传 |
 | `toolLayer` | `filtered` | 整块覆盖工具面分层过滤 |
+| `toolVisibility` | `enabled` / `order` / `deny` | 整块覆盖创作工具显隐与排序；运行时只按此查表，不写按工具 id 的分支 |
+
+`checkPatchScope()` 会逐一比对 patch 顶层键与本表登记项，新增键未登记即返回
+`PATCH_SCOPE_UNDOCUMENTED`；`npm run dump-config` 输出组合树与全部顶层键。
 
 变更流程：改本表 → 改 patch → `npm run dump-config` 核对组合树 → `compliance:check` → 提交。

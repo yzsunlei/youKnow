@@ -6,3 +6,8 @@ approvalPolicy: ask
 telemetry: disabled
 sessionLogUpload: disabled
 toolLayer: filtered
+# 创作工具显隐与排序只在此整块表达；运行时按 enabled / order 查表，不写按工具 id 的分支。
+toolVisibility:
+  enabled: [quiz, flashcards, mindmap]
+  order: [quiz, flashcards, mindmap]
+  deny: []

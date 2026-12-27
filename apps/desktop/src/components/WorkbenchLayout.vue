@@ -4,6 +4,7 @@ const rails = [
   { key: 'workbench', label: '工作台', to: '/' },
   { key: 'source', label: '资料', to: '/source' },
   { key: 'notes', label: '笔记', to: '/notes' },
+  { key: 'artifacts', label: '创作', to: '/artifacts' },
 ];
 </script>
 

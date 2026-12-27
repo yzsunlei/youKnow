@@ -27,6 +27,9 @@ export const M1_ENABLED_DOMAINS: readonly IpcDomain[] = [
   ...M0_ENABLED_DOMAINS, 'chat', 'usage', 'providers', 'source', 'notes',
 ];
 
+/** M2 开放创作产物域；显隐与排序在 patch 层，不在开放域里写工具分支。 */
+export const M2_ENABLED_DOMAINS: readonly IpcDomain[] = [...M1_ENABLED_DOMAINS, 'artifacts'];
+
 /** 主进程 → 渲染进程的事件通道白名单；单通道流式，不引入独立 WebSocket 服务。 */
 export const EVENT_CHANNELS = [
   'agent:chunk', 'approval:asked', 'approval:decided', 'artifact:ready', 'session:synced', 'compliance:alert',

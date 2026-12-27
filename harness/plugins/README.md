@@ -1,10 +1,25 @@
 # harness/plugins
 
-本目录只放**自制的** `ctx.tools` 插件与 Skills，全部为 clean-room 自研，不复制任何既有项目的提示词、模板与内置资产。
+本目录只放**自制的** `ctx.tools` 插件配置、产物 Schema 与提示词版本，全部为 clean-room 自研，不复制任何既有项目的提示词、模板与内置资产。
 
 - 挂载纪律：只装已审查插件，经 `electron/src/bridge/pluginRegistry.ts` 登记，未经审查的 `register()` 会被拒绝。
 - 工具形态：`defineTool` + JSON Schema DSL + `pre` / `execute` / `post-execute` 三段 waterfall，外加 ToolGuard 单调拒绝。
 - 能力差异用 profile / bundle / patch 表达，不加运行时分支。
 - 新增资源（提示词、模板、图标、字体）须登记来源与许可并写入 `NOTICE`。
 
-M0 不挂载任何产品工具；首批创作工具在 M2 落地。
+## 目录
+
+| 路径 | 作用 |
+| --- | --- |
+| `tools.json` | 工具清单：id / form / executor / schemaVersion / promptPurpose / promptVersion / preview / input Schema |
+| `schemas/<schema_version>.json` | 产物 JSON Schema；由 `schemaRegistry` 登记，校验失败返回 `ARTIFACT_SCHEMA_INVALID` |
+| `prompts/creation.json` | 自制提示词版本，只追加；`prompt_versions` 表可重放历史任务 |
+
+## 扩展纪律（M2 首批 3 个）
+
+首批 `quiz`（结构化 JSON 产物）/ `flashcards`（内置 Agent 型）/ `mindmap`（需外部服务或渲染型）覆盖三种执行形态。
+三种形态对应 `electron/src/artifacts/executors.ts` 里三个已登记 executor，插件在 `tools.json` 里声明 `executor` 名，
+运行时查表分发；显隐与排序由 `harness/profiles/cordis.patch.yml` 的 `toolVisibility` 整块控制。
+
+新增一个同类工具 = `tools.json` 加一条 + `schemas/` 加一个产物 Schema + `prompts/creation.json` 加一个版本，
+外层运行时代码零改动；`tests/artifacts-config.test.ts` 用这套流程做扩展验证用例。

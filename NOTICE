@@ -18,6 +18,9 @@ youKnow · AI 学习工作台 — 第三方声明（NOTICE）
 | @types/better-sqlite3 | 7.6.13 | MIT | 构建期类型 | 构建期，不随包分发 |
 | DeepSeek Harness (dsh) | 0.2.2-rc.5（开发者预览版） | MIT | 本地内核（独立进程） | 见 harness/VERSION；未经安全审计，README 明示缺口 |
 
-自制资源（提示词、模板、图标、字体）尚为空；新增时须登记来源与许可并追加到本表。
+自制资源登记：M2 模块 05 新增自制提示词版本 `harness/plugins/prompts/creation.json`、
+产物 Schema `harness/plugins/schemas/*.json` 与工具清单 `harness/plugins/tools.json`，
+均为本工程 clean-room 自撰，无第三方来源、无再分发义务；预览组件与静态 HTML 亦为自研，不引入图标 / 字体 / 动画素材。
+后续新增自制资源须登记来源与许可并追加到本表。
 本工程不复制 Reviva（AGPL-3.0）的源码、内置资产与品牌，借鉴设计逐条登记在
 LICENSES/borrowed-designs.md，且「是否复制代码」一律为「否」。

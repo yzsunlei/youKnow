@@ -1,0 +1,29 @@
+{
+  "note": "自制提示词版本：只追加，version 单调递增；历史版本正文与 params 不得改写，已生成产物按 artifacts.schema_version + 本表 version 重放。",
+  "versions": [
+    {
+      "id": "pv-quiz-1",
+      "toolId": "quiz",
+      "purpose": "quiz-generate",
+      "version": 1,
+      "body": "依据给定材料生成若干单选题。每题须有题干、至少两个选项、正确选项下标与一句解析；不得引入材料之外的事实，不得输出自由文本以外的结构。",
+      "params": { "count": 3, "minOptions": 2 }
+    },
+    {
+      "id": "pv-flashcards-1",
+      "toolId": "flashcards",
+      "purpose": "flashcards-generate",
+      "version": 1,
+      "body": "依据给定材料生成若干记忆卡片。正面为一个概念或问题，背面为材料中的对应表述；可携带段落锚点便于回指，不得编造材料之外的内容。",
+      "params": { "count": 4 }
+    },
+    {
+      "id": "pv-mindmap-1",
+      "toolId": "mindmap",
+      "purpose": "mindmap-generate",
+      "version": 1,
+      "body": "依据给定材料抽取主题层级，生成带 id / label / parentId 的节点树，并交给渲染器产出静态 HTML 预览；不执行脚本，不加载远端资源。",
+      "params": { "maxDepth": 3 }
+    }
+  ]
+}

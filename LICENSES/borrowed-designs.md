@@ -14,11 +14,13 @@
 | D06 | 工作台布局（图标栏 / 侧栏 / 主区 / 右栏） | Reviva 1.5.2（设计概念） | 工作台外壳形态 | `apps/desktop/src/components/WorkbenchLayout.vue` | 否 |
 | D07 | 学习台三栏与步骤时间线形态 | Reviva 1.5.2（设计概念） | 学习台视图概念 | `apps/desktop/src/components/chat/StepTimeline.vue` | 否 |
 | D08 | 检索 → 上下文包 → 引用回指（简化版） | Reviva 1.5.2（设计概念） | 检索链路概念 | `electron/src/source/retrieval.ts` | 否 |
+| D09 | 创作工具三形态与产物 Schema / 提示词版本索引 | Reviva 1.5.2（设计概念）／DeepSeek Harness 0.2.2-rc.5（MIT） | 创作工具与 `ctx.tools` 概念 | `electron/src/artifacts/toolPlugins.ts`、`harness/plugins/tools.json` | 否 |
 
 ## 许可备忘
 
 - **DeepSeek Harness 0.2.2-rc.5**：MIT，开发者预览版、无 GA 稳定版、未经安全审计；本工程经 `harness/VERSION` 钉版本 + 校验和，以独立进程接入，不修改上游源码。
 - **Reviva 1.5.2**：AGPL-3.0 + 商业授权双授权。本工程**不**引入其源码、依赖、vendored 目录、内置资产（PROMPT、config、PPT 模板与动画素材、officecli、内置 Python、`docs/images`）、品牌与商标；上表仅登记设计概念，落点均为 clean-room 自研。
 - M1 已追加 D06 / D07 / D08（工作台布局、学习台三栏与步骤时间线、检索→上下文包→引用回指简化版）；
-  后续期次从 D09 起，追加时须同步 `NOTICE` 与 `compliance:check`。
+  M2 模块 05 追加 D09（创作工具三形态与产物 / 提示词版本索引）；后续期次从 D10 起，
+  追加时须同步 `NOTICE` 与 `compliance:check`。
 - 借鉴登记起号规则（D12 待拍板项）：新工程重新编号 D01…，本表已按此执行。

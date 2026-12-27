@@ -29,14 +29,14 @@ function fixture(mutate?: (dir: string) => void): string {
 }
 
 describe('借鉴登记门禁', () => {
-  it('解析 pyEdu 表格格式，M1 登记 D01–D08 且落点覆盖率 100%', () => {
+  it('解析 pyEdu 表格格式，M2 登记 D01–D09 且落点覆盖率 100%', () => {
     const r = checkBorrowRegister(root);
-    expect(r.entries.map((e) => e.id)).toEqual(['D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08']);
+    expect(r.entries.map((e) => e.id)).toEqual(['D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09']);
     expect(r.coverage).toBe(1);
     expect(r.entries.every((e) => e.copied === '否')).toBe(true);
     expect(r.ok).toBe(true);
     expect(r.errCode).toBe(0);
-    expect(parseRegister(fs.readFileSync(path.join(root, 'LICENSES', 'borrowed-designs.md'), 'utf8'))).toHaveLength(8);
+    expect(parseRegister(fs.readFileSync(path.join(root, 'LICENSES', 'borrowed-designs.md'), 'utf8'))).toHaveLength(9);
   });
 
   it('出现「是」或编号断裂时阻断合并', () => {
