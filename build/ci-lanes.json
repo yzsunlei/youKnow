@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "ci-lanes-1",
+  "note": "CI 构建 lane 顺序门禁：类型 → lint → 测试 → 构建 → 合规 → 诊断 → 组合树 → 安装/升级演练；顺序与 harness/plugins/release.json 的 ciLanes 必须一致。",
+  "lanes": [
+    { "id": "typecheck", "command": "npm run typecheck" },
+    { "id": "lint", "command": "npm run lint" },
+    { "id": "test", "command": "npm test" },
+    { "id": "build", "command": "npm run build" },
+    { "id": "compliance", "command": "npm run compliance:check" },
+    { "id": "doctor", "command": "npm run doctor" },
+    { "id": "dump-config", "command": "npm run dump-config" },
+    { "id": "release-drill", "command": "npm run release:drill" }
+  ]
+}

@@ -11,6 +11,7 @@ import { auditBuiltinAssets, type AssetAuditResult } from '../agents/assetAudit.
 import { loadAgentConfig } from '../agents/agentConfig.js';
 import { loadAdvancedConfig } from '../advanced/advancedConfig.js';
 import { auditAdvancedCompliance, type AdvancedComplianceAudit } from '../advanced/licenseAudit.js';
+import { auditReleaseGate, type ReleaseGateAudit } from '../release/releaseGate.js';
 
 export interface ComplianceReport {
   ok: boolean;
@@ -24,6 +25,7 @@ export interface ComplianceReport {
     patchScope: ReturnType<typeof checkPatchScope>;
     builtinAssets: AssetAuditResult;
     advancedAudit: AdvancedComplianceAudit;
+    releaseGate: ReleaseGateAudit;
     env: { ok: boolean; violations: string[]; telemetryDisabled: boolean };
   };
 }
@@ -36,6 +38,8 @@ export function runComplianceCheck(root: string, env: NodeJS.ProcessEnv = proces
   const versionPin = verifyPin(root);
   const patchScope = checkPatchScope(root);
   const envCheck = checkEnv(env);
+  // M6 终点：复用 09 的 compliance:check 做全量复核，追加发行门禁（配置 / patch / CI / 安装包 / 披露 / 升级五步 / 留档）。
+  const releaseGate = auditReleaseGate(root);
   // M4 内置资产来源门禁：仅在 agents.json 存在时启用；配置强校验失败也视为命中，阻断合并。
   const builtinAssets: AssetAuditResult = (() => {
     if (!fs.existsSync(path.join(root, 'harness', 'plugins', 'agents.json'))) {
@@ -82,6 +86,7 @@ export function runComplianceCheck(root: string, env: NodeJS.ProcessEnv = proces
     ...builtinAssets.hits.map((h) => `[资产] ${h.file}：${h.why}`),
     ...licenses.problems.map((p) => `[许可] ${p}`),
     ...advancedAudit.problems.map((p) => `[高级能力] ${p}`),
+    ...releaseGate.problems,
     ...versionPin.problems.map((p) => `[版本] ${p}`),
     ...patchScope.problems.map((p) => `[patch] ${p}`),
     ...envCheck.violations.map((v) => `[环境] 前缀违规：${v}`),
@@ -93,12 +98,13 @@ export function runComplianceCheck(root: string, env: NodeJS.ProcessEnv = proces
     || licenses.problems.length || advancedAudit.problems.length) errCode = 'BORROW_REGISTER_MISSING';
   else if (versionPin.problems.length) errCode = 'DSH_VERSION_MISMATCH';
   else if (patchScope.problems.length) errCode = 'PATCH_SCOPE_UNDOCUMENTED';
+  else if (releaseGate.problems.length) errCode = 'RELEASE_GATE_BLOCKED';
   else if (problems.length) errCode = 'INVALID_ARGUMENT';
 
   return {
     ok: problems.length === 0 && errCode === 0,
     errCode,
     problems,
-    checks: { borrowRegister, cleanRoom, licenses, versionPin, patchScope, builtinAssets, advancedAudit, env: { ...envCheck, telemetryDisabled } },
+    checks: { borrowRegister, cleanRoom, licenses, versionPin, patchScope, builtinAssets, advancedAudit, releaseGate, env: { ...envCheck, telemetryDisabled } },
   };
 }

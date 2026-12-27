@@ -8,6 +8,7 @@ const rails = [
   { key: 'wiki', label: '知识库', to: '/wiki' },
   { key: 'agents', label: 'Agent', to: '/agents' },
   { key: 'advanced', label: '高级', to: '/advanced' },
+  { key: 'settings', label: '设置', to: '/settings' },
 ];
 </script>
 

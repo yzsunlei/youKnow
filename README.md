@@ -15,7 +15,7 @@
 | M3 | Wiki 知识库与提案制 | 模块 06 已落地（见 `docs/m3-wiki-proposal.md`）；三档检索 / 提案审核 / 只读审计可用 |
 | M4 | Agent 生态与扩展 | 模块 07 已落地（见 `docs/m4-agent-ecosystem.md`、`docs/mcp-gaps.md`）；自定义 Agent / 四级 Skill 发现 / MCP 连接插件 / 子代理工具面收敛可用 |
 | M5 | 高级能力插件（可选、可裁剪） | 模块 08 已落地（见 `docs/m5-advanced-plugins.md`、`docs/advanced-license-audit.md`）；**八项能力默认不加载**，二进制 / SDK 许可审计未通过不加载 |
-| M6 | 打磨与正式发行 | 未启动 |
+| M6 | 打磨与正式发行 | 模块 10 已落地（见 `docs/m6-release-tooling.md`、`docs/m6-release-validation.md`）；设置 / 用量 / 备份 / 工作区 / 发行门禁与 CI lane 可用，**真实 Windows 安装包未产出（`not-built`）**，只完成本地安装 / 升级演练 |
 
 M0 Go 拍板后按「实现 → 自测 → 提交」逐模块推进 M1；Go 是决策授权，不等于未验证实机项自动通过。
 
@@ -65,6 +65,10 @@ M0 Go 拍板后按「实现 → 自测 → 提交」逐模块推进 M1；Go 是�
 | 真实 MCP HTTP/SSE 网络调用、真实 dsh Subagent / Compaction 进程、AI 生成 Skill 的真实模型调用 | 未验证（M4 走本地确定性 seam，断网可用，见 `docs/m4-agent-ecosystem.md`） |
 | ffmpeg / Python venv / OfficeCLI 类二进制打包与 Windows 逐项验证、微信桥 SDK 许可审计通过 | **未做**（M5 逐项登记为未引入 / blocked，见 `docs/advanced-license-audit.md`） |
 | KBP 自定义 HTTP、本地网关真实监听、URL 导入、微信桥等出网能力的真实调用 | **未启用**（出网总闸默认关闭，见 `docs/m5-advanced-plugins.md`） |
+| 设置中心（主题 / 强调色 / 自定义 CSS）、`settings:get/set`、用量按日 / 模型 / 用途分组 | 可用（模块 10，成本统一 `cost_micro`） |
+| 全量备份 / 恢复（业务库 + 会话日志）、指纹校验、软删除回收站、多工作区归属隔离 | 可用（模块 10，本地演练通过，见 `docs/m6-release-validation.md`） |
+| CI 八道顺序门禁、安装包版本组合清单、发行门禁与升级五步、`system:doctor` 提示 | 可用（模块 10，`releaseAllowed=false`） |
+| 真实 Windows 安装包产出与实机安装 / 升级、自动更新连真实服务器、托盘 / 全局快捷键系统级注册 | **未做**（`artifact: not-built`，只完成本地安装 / 升级演练，不宣称已发版） |
 
 ## 已知安全缺口（如实披露）
 
@@ -73,6 +77,20 @@ M0 Go 拍板后按「实现 → 自测 → 提交」逐模块推进 M1；Go 是�
 - 不使用 `danger-full-access`，不依赖 `ctx.terminal` / 持久 PTY。
 - 遥测关闭：`DSH_TELEMETRY_DISABLED=1`，禁用 `dsh-session-log-deepseek` 远端增量上传；会话日志不出本机。
 - 模型 Key 只在本机凭据 seam 中存在，不进前端 / 日志 / 错误提示 / 工具参数 / 模型上下文。
+
+## 发行说明与升级策略
+
+- 当前是 M6 打磨完成态：`compliance:check` 全量复核、CI 八道顺序门禁、本地安装 / 升级 / 备份恢复演练均已留档；
+  **真实 Windows 安装包未产出（`not-built`）、`releaseAllowed=false`**，不宣称已发版。
+- `dsh 0.2.2-rc.5` 是**开发者预览版，官方无 GA 稳定版，未经安全审计，且明示破坏性变更**；
+  钉版本 + 校验和，不匹配返回 `DSH_VERSION_MISMATCH` 并拒绝启动内核，会话日志不出本机。
+- **升级策略（五步，缺一不发版）**：更新 `harness/VERSION` 与校验和 → §14 全量回归 → 会话日志反查
+  （旧格式未知类型会被拒绝）→ 更新借鉴登记与 `NOTICE` → 安装包回归。
+  安装包版本组合由 `desktop-runtime.json` 绑定，任一组件变更须重跑安装包回归。
+- 自动更新渠道为 `none`、出网总闸关闭；托盘 / 全局快捷键 / 新手教程只登记配置边界，未做系统级注册。
+- 分期覆盖策略按 M0–M6 独立验收、独立回退；成功指标只看闭环与门禁，不看功能数量，
+  **不宣称覆盖 Reviva 大部分功能**。M5 八项高级能力在当前功能覆盖矩阵中一律标注「未启用」。
+- 贡献方式、工具链、门禁顺序与配置扩展纪律见 `CONTRIBUTING.md`；验收留档见 `docs/m6-release-validation.md`。
 
 ## 工程纪律
 
@@ -87,4 +105,7 @@ npm run check          # 类型 → lint → 单测
 npm run doctor         # 环境诊断
 npm run compliance:check
 npm run acl:probe       # Windows ACL partial 越界实机探针
+npm run ci:lanes        # 八道顺序门禁
+npm run release:drill   # 本地安装 / 升级 / 备份恢复演练
+npm run release:check   # 发行验收汇总（含全量复核留档检查）
 ```

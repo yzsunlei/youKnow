@@ -1,7 +1,7 @@
 /** 按域注册 IPC；本文件只做装配，不写业务逻辑。 */
 import { ipcMain } from 'electron';
 import type { DbLike } from '../../../../electron/src/db/connection.js';
-import { IpcRegistry, M5_ENABLED_DOMAINS } from '../../../../electron/src/server/ipc.js';
+import { IpcRegistry, M6_ENABLED_DOMAINS } from '../../../../electron/src/server/ipc.js';
 import { registerSystemDomain } from '../../../../electron/src/server/doctorHandlers.js';
 import { registerComplianceDomain } from '../../../../electron/src/compliance/handlers.js';
 import { createChatContext, registerChatDomain, registerUsageDomain } from '../../../../electron/src/chat/handlers.js';
@@ -14,13 +14,15 @@ import { createAgentContext } from '../../../../electron/src/agents/agentService
 import { registerAgentsDomain } from '../../../../electron/src/agents/handlers.js';
 import { createAdvancedContext } from '../../../../electron/src/advanced/advancedService.js';
 import { registerAdvancedDomain } from '../../../../electron/src/advanced/handlers.js';
+import { createReleaseContext } from '../../../../electron/src/release/releaseService.js';
+import { registerReleaseDomains } from '../../../../electron/src/release/handlers.js';
 
 export function createIpcRegistry(
   db: DbLike,
   options: { emit?: (event: string, payload: unknown) => void; root?: string } = {},
 ): IpcRegistry {
   const root = options.root ?? process.cwd();
-  const registry = new IpcRegistry({ enabledDomains: M5_ENABLED_DOMAINS });
+  const registry = new IpcRegistry({ enabledDomains: M6_ENABLED_DOMAINS });
   registerSystemDomain(registry);
   registerComplianceDomain(registry, root);
 
@@ -47,6 +49,10 @@ export function createIpcRegistry(
   // 08 最后装配：默认 advancedCapabilities.enabled 为空，仅登记 guard 拒绝，不加载任何插件。
   const advanced = createAdvancedContext(db, { root });
   registerAdvancedDomain(registry, advanced);
+
+  // 10 最后装配：发行工具链只读状态与受控本地动作，不加载 M5 未启用能力、不接更新服务器。
+  const release = createReleaseContext(db, { root });
+  registerReleaseDomains(registry, release);
   return registry;
 }
 

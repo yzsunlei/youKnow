@@ -20,6 +20,10 @@ describe('compliance:check 门禁', () => {
     expect(r.checks.versionPin.ok).toBe(true);
     expect(r.checks.patchScope.ok).toBe(true);
     expect(r.checks.env.telemetryDisabled).toBe(true);
+    expect(r.checks.releaseGate.ok).toBe(true);
+    expect(r.checks.releaseGate.releaseAllowed).toBe(false);
+    expect(r.checks.releaseGate.installerArtifact).toBe('not-built');
+    expect(r.checks.releaseGate.validationRecord).toBe(true);
   });
 
   it('NOTICE 逐项登记依赖与许可，版本一致', () => {

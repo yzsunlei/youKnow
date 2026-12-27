@@ -18,7 +18,10 @@
     "doctor": "npm run build && node scripts/doctor.mjs",
     "dump-config": "npm run build && node scripts/dump-config.mjs",
     "compliance:check": "npm run build && node scripts/compliance-check.mjs",
-    "acl:probe": "npm run build && node scripts/acl-partial-probe.mjs"
+    "acl:probe": "npm run build && node scripts/acl-partial-probe.mjs",
+    "ci:lanes": "node scripts/ci-lanes.mjs",
+    "release:drill": "npm run build && node scripts/release-drill.mjs",
+    "release:check": "npm run build && node scripts/release-check.mjs"
   },
   "dependencies": {
     "better-sqlite3": "12.4.1",

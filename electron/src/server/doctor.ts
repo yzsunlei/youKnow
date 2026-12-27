@@ -17,6 +17,12 @@ export interface DoctorDeps {
   exists?: (p: string) => boolean;
 }
 
+export interface DoctorCheckItem {
+  name: string;
+  ok: boolean;
+  detail: string;
+}
+
 export interface DoctorReport {
   ok: boolean;
   errCode: 0 | ErrorCode;
@@ -28,6 +34,11 @@ export interface DoctorReport {
   workspace: { dir: string; exists: boolean };
   env: EnvCheckResult & { telemetryDisabled: boolean };
   runtimeCombo: { consistent: boolean; problems: string[] };
+  /** M6：不明确项给出可操作提示，不把假定写成结论。 */
+  hints: string[];
+  checks: DoctorCheckItem[];
+  /** M6：dsh doctor 类环境诊断的接入状态，本地 seam，不执行真实 dsh 进程。 */
+  dshDoctor: { invoked: false; source: 'local-seam'; available: boolean; note: string };
 }
 
 function compare(a: string, b: string): number {
@@ -129,6 +140,29 @@ export function runDoctor(deps: DoctorDeps = {}): DoctorReport {
   const dshOk = dshInstalled === dshPinned && Boolean(harness.checksum) && comboProblems.length === 0;
   const errCode: 0 | ErrorCode = dshOk ? 0 : 'DSH_VERSION_MISMATCH';
 
+  const workspaceExists = exists(config.workspaceDir);
+  const hints: string[] = [];
+  if (!nodeOk) hints.push('启用独立工具链：source /c/Users/Administrator/.youknow/toolchain/env.sh（Node ≥ 24.9）');
+  if (!pnpmOk) hints.push(`用 npm CLI 安装 pnpm@${combo.pnpm} 到独立 pnpm-home，勿用 corepack 代理隧道`);
+  if (!harness.checksum) hints.push('补齐 harness/VERSION 的 sha256 校验和后再启动内核');
+  if (!dshOk) hints.push('核对 harness/VERSION 与 desktop-runtime.json 的 dsh 版本，不匹配返回 DSH_VERSION_MISMATCH');
+  if (!nativeModule.available) hints.push('安装与 Node 24 ABI 137 匹配的 better-sqlite3 prebuilt 后重跑 doctor');
+  if (env.DSH_TELEMETRY_DISABLED !== '1') hints.push('导出 DSH_TELEMETRY_DISABLED=1 关闭远端会话日志上传');
+  if (!envCheck.ok) hints.push(`清理非 YOUKNOW_ 前缀的业务配置变量：${envCheck.violations.join(', ')}`);
+  if (!workspaceExists) hints.push('检查 YOUKNOW_WORKSPACE 指向的工作区目录是否存在且可写');
+  if (!hints.length) hints.push('环境项均明确，无需处理；升级 dsh 时按升级五步门禁执行');
+
+  const checks: DoctorCheckItem[] = [
+    { name: 'node', ok: nodeOk, detail: `${nodeVersion} / ${combo.node}` },
+    { name: 'pnpm', ok: pnpmOk, detail: `${pnpmVersion ?? '未安装'} / ${combo.pnpm}` },
+    { name: 'dsh', ok: dshOk, detail: `${harness.version ?? '未安装'} / ${dshPinned}，校验和 ${harness.checksum ? '已登记' : '缺失'}` },
+    { name: 'nativeModule', ok: nativeModule.available, detail: nativeModule.detail },
+    { name: 'workspace', ok: workspaceExists, detail: config.workspaceDir },
+    { name: 'env', ok: envCheck.ok, detail: envCheck.violations.join(', ') || '前缀合规' },
+    { name: 'telemetry', ok: env.DSH_TELEMETRY_DISABLED === '1', detail: 'DSH_TELEMETRY_DISABLED' },
+    { name: 'runtimeCombo', ok: comboProblems.length === 0, detail: comboProblems.join('; ') || '组合一致' },
+  ];
+
   return {
     ok: problems.length === 0 && errCode === 0,
     errCode,
@@ -137,8 +171,14 @@ export function runDoctor(deps: DoctorDeps = {}): DoctorReport {
     pnpm: { current: pnpmVersion, required: combo.pnpm, ok: pnpmOk },
     dsh: { pinned: dshPinned, checksum: harness.checksum, installed: dshInstalled, ok: dshOk },
     nativeModule: { name: 'better-sqlite3', ...nativeModule },
-    workspace: { dir: config.workspaceDir, exists: exists(config.workspaceDir) },
+    workspace: { dir: config.workspaceDir, exists: workspaceExists },
     env: { ...envCheck, telemetryDisabled: env.DSH_TELEMETRY_DISABLED === '1' },
     runtimeCombo: { consistent: comboProblems.length === 0, problems: comboProblems },
+    hints,
+    checks,
+    dshDoctor: {
+      invoked: false, source: 'local-seam', available: false,
+      note: '未执行真实 dsh doctor 进程；内核为开发者预览版，接真实进程须先完成升级五步门禁与安装包回归',
+    },
   };
 }

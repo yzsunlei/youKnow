@@ -35,6 +35,17 @@ M5 二进制 / SDK 许可审计清单见 `docs/advanced-license-audit.md`：ffmp
 与微信桥 SDK **当前一律未引入**，许可条款与再分发义务未核实、审计结论为「不加载」，不随安装包分发；
 启用任一相关能力前须先完成逐项书面审计并回填本表与许可审计清单，未通过则不加载。
 本模块不新增 npm 依赖、不新增迁移表（自管理只写 v004 已有 `settings` 表）。
+
+M6 模块 10 新增自制资源：`harness/plugins/release.json`（设置白名单 / 外观枚举 / 用量分组 / 备份口径 /
+CI lane 顺序 / 升级五步门禁 / 如实披露关键词）、`build/ci-lanes.json`（构建 lane 命令清单）、
+`build/installer-manifest.json`（安装包版本组合清单，`artifact: not-built`）、
+`electron/src/release/` 发行门禁与备份 / 工作区 / 设置服务、`apps/desktop/src/views/SettingsView.vue`、
+`scripts/ci-lanes.mjs` / `scripts/release-drill.mjs` / `scripts/release-check.mjs` 与自制文档
+`docs/m6-release-tooling.md`、`docs/m6-release-validation.md`、`CONTRIBUTING.md`，
+均为本工程 clean-room 自撰，无第三方来源、无再分发义务；
+**M6 同样不新增 npm 依赖、不新增迁移表**，软删除回收站复用 v004 的 `settings` 白名单键。
+全量复核结论在 `docs/m6-release-validation.md`：真实 Windows 安装包尚未产出（`not-built`），
+只完成本地安装 / 升级 / 备份恢复演练，不宣称已发版；M5 八项高级能力仍为「未启用」。
 后续新增自制资源或第三方组件须登记来源与许可并追加到本表。
 本工程不复制 Reviva（AGPL-3.0）的源码、内置资产与品牌，借鉴设计逐条登记在
 LICENSES/borrowed-designs.md，且「是否复制代码」一律为「否」。

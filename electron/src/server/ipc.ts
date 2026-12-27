@@ -14,8 +14,11 @@ export const IPC_DOMAINS = {
   agents: ['save', 'list', 'health', 'skills', 'mcp', 'invoke'],
   /** 08 只读清单 / 能力调用 / 健康检查；默认不加载能力，开放域本身不产生进程 / 端口 / 出网。 */
   advanced: ['list', 'invoke', 'health'],
+  /** 10 设置中心与用量分组；设置键白名单由 harness/plugins/release.json 声明。 */
   settings: ['get', 'set'],
-  usage: ['summary'],
+  usage: ['summary', 'detail'],
+  /** 10 发行能力：只读状态 / 备份恢复 / 工作区 / 回收站 / 更新与升级门禁 / 健康检查。 */
+  release: ['status', 'backup', 'restore', 'workspaces', 'trash', 'update', 'health'],
   /** 03 模型配置面板专用域：配置与凭据分离，返回值恒不含 Key。 */
   providers: ['save', 'list'],
 } as const;
@@ -42,6 +45,9 @@ export const M4_ENABLED_DOMAINS: readonly IpcDomain[] = [...M3_ENABLED_DOMAINS, 
 
 /** M5 开放高级能力只读清单 / 调用 / 健康检查域；八项能力是否加载由 advancedCapabilities patch 决定，默认全不加载。 */
 export const M5_ENABLED_DOMAINS: readonly IpcDomain[] = [...M4_ENABLED_DOMAINS, 'advanced'];
+
+/** M6 开放设置中心与发行工具链域；已开放的 usage 域新增 detail 动作，不新增出网能力。 */
+export const M6_ENABLED_DOMAINS: readonly IpcDomain[] = [...M5_ENABLED_DOMAINS, 'settings', 'release'];
 
 /** 主进程 → 渲染进程的事件通道白名单；单通道流式，不引入独立 WebSocket 服务。 */
 export const EVENT_CHANNELS = [

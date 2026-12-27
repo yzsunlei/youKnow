@@ -18,6 +18,7 @@
 | `agents.json` | M4 生态配置：`capabilities` / `skillScopes` 四级优先级 / `builtinAgents` 自制内置 Agent / `skills` / `mcpServers` 每服务器连接插件 / `mcpUnsupported` / `subagent` 工具面剔除 / `healthChecks` / `executors` 查表名 |
 | `advanced.json` | M5 八项高级能力清单（价值顺序 / `ctx.tools` 插件 / 必要 Skill / `network` 出网面 / `bind` 本机绑定 / `binaries` / `licenseAudit` 条目 / `stateSchema`）、`executors` 查表名、二进制与 SDK 许可审计结论、成长画像与自管理边界 |
 | `advanced/advanced-state-1.json` | M5 能力状态 Schema（`advanced-state-1`）；不与 M2 产物 Schema 混用，状态输出走严格校验 |
+| `release.json` | M6 发行工具链配置：设置白名单 / 外观枚举 / 用量分组 / 备份口径 / CI lane 顺序 / 升级五步 / 如实披露关键词 |
 | `skills/*.md` | 自制操作手册，供 `ctx.skills` 登记到 `skill_index`；只写纪律，不写页面、不复制内置资产 |
 
 ## 扩展纪律（M2 首批 3 个）
@@ -55,3 +56,12 @@
 每项启用须同时满足显式 `enabled`、许可审计 `approved`、出网面放行，三者缺一返回明确错误码不静默退化。
 `docs/advanced-license-audit.md` 是二进制 / SDK 与微信桥单独许可审计清单；`NOTICE` 同步登记。
 `tests/advanced-config.test.ts` 用「只加配置 + patch 放行」做扩展验证用例，运行时 executor 查表零改动。
+
+## 扩展纪律（M6 发行工具链）
+
+`release.json` 声明设置白名单、外观枚举、用量分组、备份 / 工作区口径、CI lane 顺序、升级五步与如实披露关键词；
+`cordis.patch.yml` 的 `releasePolicy` 整块用 `enabled` / `default` / `deny` / `network` 控制发行能力挂载，
+默认 `default: disabled`、`network: disabled`，不接更新服务器。
+CI lane 命令在 `build/ci-lanes.json`，安装包版本组合清单在 `build/installer-manifest.json`（`artifact: not-built`），
+验收留档在 `docs/m6-release-validation.md`。新增设置键 / 主题只需改配置，运行时查表零改动；
+`tests/release-config.test.ts` 用「只加配置新增设置键与主题」做扩展验证用例。

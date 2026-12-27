@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "release-1",
+  "note": "M6 发行工具链配置：设置 / 用量 / 备份 / 工作区 / 更新 / CI / 升级门禁的声明式清单；运行时只查表，不写按功能 id 的分支。",
+  "settingsKeys": [
+    "theme",
+    "accent",
+    "custom-css",
+    "update-policy",
+    "tray-enabled",
+    "onboarding-seen",
+    "recycle-bin"
+  ],
+  "appearance": {
+    "themes": ["light", "dark", "system"],
+    "accents": ["indigo", "teal", "amber"],
+    "customCssMaxBytes": 4096
+  },
+  "usage": {
+    "groupBy": ["day", "model", "purpose"],
+    "costUnit": "cost_micro"
+  },
+  "backup": {
+    "dbFile": "youknow.db",
+    "sessionsDir": "sessions",
+    "manifest": "manifest.json",
+    "namePrefix": "youknow-full"
+  },
+  "workspaces": {
+    "sessionHomeTemplate": "sessions/<workspace>",
+    "activeFlagColumn": "is_active"
+  },
+  "extras": {
+    "tray": { "default": false },
+    "globalShortcuts": { "default": false },
+    "onboarding": { "default": true }
+  },
+  "update": {
+    "strategies": ["disabled", "manual", "prompt"],
+    "default": "disabled",
+    "channel": "none",
+    "artifact": "not-built"
+  },
+  "ciLanes": [
+    "typecheck", "lint", "test", "build", "compliance", "doctor", "dump-config", "release-drill"
+  ],
+  "upgradeGate": [
+    "update-version-pin",
+    "full-regression",
+    "session-log-recheck",
+    "register-and-notice",
+    "installer-regression"
+  ],
+  "disclosure": [
+    "0.2.2-rc.5",
+    "开发者预览版",
+    "无 GA 稳定版",
+    "未经安全审计",
+    "破坏性变更",
+    "升级策略",
+    "分期覆盖策略",
+    "覆盖矩阵",
+    "未启用"
+  ]
+}

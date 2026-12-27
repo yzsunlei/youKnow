@@ -149,6 +149,33 @@ export function readAdvancedCapabilities(root: string): AdvancedCapabilitiesVisi
   return result;
 }
 
+export interface ReleasePolicyVisibility {
+  enabled: string[];
+  defaultStrategy: string;
+  deny: string[];
+  network: string;
+}
+
+/** M6 发行能力挂载 / 默认更新策略 / 出网面只由 patch 的 releasePolicy 整块给出；默认不接更新服务器。 */
+export function readReleasePolicy(root: string): ReleasePolicyVisibility {
+  const patchFile = path.join(root, 'harness', 'profiles', 'cordis.patch.yml');
+  const result: ReleasePolicyVisibility = { enabled: [], defaultStrategy: '', deny: [], network: '' };
+  if (!fs.existsSync(patchFile)) return result;
+  const lines = fs.readFileSync(patchFile, 'utf8').split(/\r?\n/);
+  const start = lines.findIndex((l) => /^releasePolicy:/.test(l));
+  if (start < 0) return result;
+  for (const line of lines.slice(start + 1)) {
+    if (/^[a-zA-Z]/.test(line)) break;
+    const m = /^\s+([a-zA-Z]+):\s*(.*)$/.exec(line);
+    if (!m?.[1]) continue;
+    const key = m[1];
+    if (key === 'enabled' || key === 'deny') result[key] = parseInlineList(line);
+    else if (key === 'default') result.defaultStrategy = (m[2] ?? '').trim();
+    else if (key === 'network') result.network = (m[2] ?? '').trim();
+  }
+  return result;
+}
+
 /** 显隐与排序只由 patch 整块给出；不解析任意 YAML，只接受本工程声明的行内列表子集。 */
 export function readToolVisibility(root: string): ToolVisibility {
   const patchFile = path.join(root, 'harness', 'profiles', 'cordis.patch.yml');

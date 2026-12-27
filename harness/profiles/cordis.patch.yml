@@ -29,3 +29,10 @@ advancedCapabilities:
   enabled: []
   deny: []
   network: disabled
+# M6 发行能力挂载 / 默认更新策略 / 出网面只在此整块表达；默认更新策略 disabled、不接更新服务器，
+# 设置白名单、CI lane 顺序、升级门禁步骤与如实披露关键词在 harness/plugins/release.json，运行时按 id 查表。
+releasePolicy:
+  enabled: [settings, usage, backup, workspaces, doctor, ci, installer]
+  default: disabled
+  deny: []
+  network: disabled

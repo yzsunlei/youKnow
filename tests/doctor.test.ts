@@ -36,6 +36,10 @@ describe('system:doctor 环境诊断', () => {
     expect(r.workspace.dir).toBe('D:\\ws');
     expect(r.env.telemetryDisabled).toBe(true);
     expect(r.runtimeCombo.consistent).toBe(true);
+    expect(r.checks.map((c) => c.name)).toEqual([
+      'node', 'pnpm', 'dsh', 'nativeModule', 'workspace', 'env', 'telemetry', 'runtimeCombo',
+    ]);
+    expect(r.dshDoctor).toMatchObject({ invoked: false, source: 'local-seam' });
     expect(r.ok).toBe(true);
     expect(r.errCode).toBe(0);
   });
@@ -60,6 +64,8 @@ describe('system:doctor 环境诊断', () => {
     expect(r.problems.join(' ')).toContain('校验和');
     expect(r.problems.join(' ')).toContain('原生模块不可用');
     expect(r.problems.join(' ')).toContain('DSH_TELEMETRY_DISABLED');
+    expect(r.hints.join(' ')).toContain('DSH_TELEMETRY_DISABLED=1');
+    expect(r.hints.join(' ')).toContain('ABI 137');
     expect(r.ok).toBe(false);
   });
 

@@ -25,6 +25,9 @@
 | D17 | 高级能力按价值排序、独立可开关且可整体裁剪的插件化组织 | Reviva 1.5.2（设计概念） | 高级能力分期与可裁剪插件概念 | `electron/src/advanced/capabilityRuntime.ts`、`harness/plugins/advanced.json` | 否 |
 | D18 | 本地网关（OpenAI / Responses 兼容）仅绑本机地址、出网面明确且可关闭 | Reviva 1.5.2（设计概念） | 本地网关与出网面概念 | `electron/src/advanced/networkBoundary.ts` | 否 |
 | D19 | 成长画像与应用自管理工具只用本机业务库与会话派生数据 | Reviva 1.5.2（设计概念） | 画像 / 自管理工具概念 | `electron/src/advanced/growthProfile.ts`、`electron/src/advanced/selfManage.ts` | 否 |
+| D20 | 设置中心（主题 / 强调色 / 自定义 CSS）与用量成本可视化 | Reviva 1.5.2（设计概念） | 设置视图与用量面板概念 | `electron/src/release/settingsStore.ts`、`apps/desktop/src/views/SettingsView.vue` | 否 |
+| D21 | 全量备份（业务库 + 会话日志）/ 软删除回收站 / 多工作区归属隔离 | Reviva 1.5.2（设计概念）／DeepSeek Harness 0.2.2-rc.5（MIT） | 备份 / 回收站 / 工作区概念 | `electron/src/release/fullBackup.ts`、`electron/src/release/workspaces.ts` | 否 |
+| D22 | 升级五步门禁与 CI 构建 lane 顺序门禁 | DeepSeek Harness 0.2.2-rc.5（MIT） | 版本钉与回归流程概念 | `electron/src/release/releaseGate.ts`、`build/ci-lanes.json` | 否 |
 
 ## 许可备忘
 
@@ -40,5 +43,7 @@
   M5 模块 08 追加 D17–D19（高级能力可裁剪插件化组织、本地网关仅本机绑定与可关闭出网面、
   成长画像与自管理只用本机数据）；八项能力默认不加载、二进制 / SDK 均未引入，
   `compliance:check` 新增高级能力默认不加载 / 出网总闸 / SDK 单独审计门禁。
-  后续期次从 D20 起，追加时须同步 `NOTICE` 与 `compliance:check`。
+- M6 模块 10 追加 D20–D22（设置中心与用量成本可视化、全量备份/软删除回收站/多工作区归属、
+  升级五步门禁与 CI lane 顺序门禁）；`compliance:check` 新增 `releaseGate` 全量复核门禁，
+  README 如实披露「安装包产物 not-built、可发版=false、M5 能力未启用」。
 - 借鉴登记起号规则（D12 待拍板项）：新工程重新编号 D01…，本表已按此执行。

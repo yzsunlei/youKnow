@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "installer-1",
+  "platform": "win32-x64",
+  "artifact": "not-built",
+  "note": "尚未产出真实可下载 / 可安装的 Windows 安装包；本清单只用于版本组合绑定与本地安装 / 升级演练，README 如实披露该缺口。",
+  "runtimeComboFile": "desktop-runtime.json",
+  "dshChecksumFile": "harness/VERSION",
+  "payload": [
+    { "id": "desktop-shell", "kind": "自研外壳", "source": "apps/desktop" },
+    { "id": "main-process", "kind": "主进程", "source": "electron/src" },
+    { "id": "electron", "kind": "桌面壳运行时", "version": "38.7.2" },
+    { "id": "node", "kind": "内置运行时", "version": ">=24.9.0" },
+    { "id": "pnpm", "kind": "内置包管理", "version": "11.28.5" },
+    { "id": "better-sqlite3", "kind": "原生模块", "version": "12.4.1" },
+    { "id": "dsh", "kind": "本地内核", "version": "0.2.2-rc.5", "checksum": "harness/VERSION" }
+  ],
+  "upgrade": {
+    "migrationsIndex": "db/migrations/MIGRATIONS.json",
+    "backupName": "youknow-v<old>-<timestamp>.sqlite",
+    "rollback": "每步独立事务，失败回滚；迁移前自动备份",
+    "installerRegressionRequired": true
+  }
+}

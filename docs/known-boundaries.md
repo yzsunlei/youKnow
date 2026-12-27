@@ -38,3 +38,12 @@ dsh 客户端不发布共享 `ctx.mcp`，只有 `ctx.mcpManager`；MCP 服务器
 ffmpeg / Python venv / OfficeCLI 类二进制与微信桥 SDK 未引入、许可未核实、审计 `blocked`；
 八个 executor 均为本地确定性 seam，不出网、不创建监听、不调用模型。
 详见 `docs/m5-advanced-plugins.md` 与 `docs/advanced-license-audit.md`。
+
+## 发行与升级（M6）
+
+`releasePolicy` patch 默认 `default: disabled` / `network: disabled`；更新渠道 `none`、安装包产物 `not-built`、
+`releaseAllowed=false`，`release:update` 的 `check` 返回 `UPDATE_CHANNEL_UNAVAILABLE`，不访问更新服务器。
+托盘 / 全局快捷键 / 新手教程只登记配置边界，未做系统级注册。
+`compliance:check` 新增 `releaseGate` 全量复核；CI 八道顺序门禁与本地安装 / 升级 / 备份恢复演练结果见
+`docs/m6-release-validation.md`。升级 dsh 的五步门禁（版本钉 + 校验和 → 全量回归 → 会话日志反查 →
+登记与 NOTICE → 安装包回归）缺一不发版，最后一步因真实安装包未产出而**未完成**。
