@@ -1,0 +1,8 @@
+# 本工程 profile 的 cordis.patch.yml（整块覆盖，非深合并）
+# 覆盖范围见 docs/patch-coverage.md；变更前必须先用 --dump-config 检查组合树。
+profile: youknow
+sandbox: workspace-write
+approvalPolicy: ask
+telemetry: disabled
+sessionLogUpload: disabled
+toolLayer: filtered

@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { readHarnessVersion, readRuntimeCombo, runDoctor } from '../electron/src/server/doctor.js';
+import { PINNED_SHA1, PINNED_SHA256 } from '../electron/src/bridge/versionPin.js';
 
 const dirs: string[] = [];
 function fixture(dsh = '0.2.2-rc.5', withChecksum = true): string {
@@ -13,7 +14,9 @@ function fixture(dsh = '0.2.2-rc.5', withChecksum = true): string {
   }));
   fs.mkdirSync(path.join(d, 'harness'));
   fs.writeFileSync(path.join(d, 'harness', 'VERSION'),
-    `version=${dsh}\n${withChecksum ? 'sha256=abcdef0123456789' : ''}\n`);
+    `version=${dsh}\n${withChecksum ? `sha256=${PINNED_SHA256}` : ''}\nsha1=${PINNED_SHA1}\n` +
+    'integrity=sha512-cNbp12tLYLUTXaVli7zwwMjzmmEVCD1PRldg4oKtXM4+lFYckcaliMS2PU/FoThB4iAN/fKOSID0nrtRZU4Gjw==\n' +
+    'tarball=https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.2-rc.5.tgz\n');
   return d;
 }
 afterEach(() => {
@@ -28,7 +31,7 @@ describe('system:doctor 环境诊断', () => {
     const r = runDoctor({ root, env: baseEnv, nodeVersion: '24.9.0', pnpmVersion: '11.28.5', nativeCheck: () => ({ available: true, detail: 'ok' }) });
     expect(r.node).toEqual({ current: '24.9.0', required: '>=24.9.0', ok: true });
     expect(r.pnpm.ok).toBe(true);
-    expect(r.dsh).toEqual({ pinned: '0.2.2-rc.5', checksum: 'abcdef0123456789', installed: '0.2.2-rc.5', ok: true });
+    expect(r.dsh).toEqual({ pinned: '0.2.2-rc.5', checksum: PINNED_SHA256, installed: '0.2.2-rc.5', ok: true });
     expect(r.nativeModule.available).toBe(true);
     expect(r.workspace.dir).toBe('D:\\ws');
     expect(r.env.telemetryDisabled).toBe(true);
@@ -63,6 +66,6 @@ describe('system:doctor 环境诊断', () => {
   it('readRuntimeCombo 与 readHarnessVersion 读取唯一来源', () => {
     const root = fixture();
     expect(readRuntimeCombo(root).dsh).toBe('0.2.2-rc.5');
-    expect(readHarnessVersion(root)).toEqual({ version: '0.2.2-rc.5', checksum: 'abcdef0123456789' });
+    expect(readHarnessVersion(root)).toEqual({ version: '0.2.2-rc.5', checksum: PINNED_SHA256 });
   });
 });

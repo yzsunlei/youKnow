@@ -1,0 +1,11 @@
+# youKnow 内核 profile：只挂载已审查插件，不挂载对外服务、公开 API 或 Web UI 反代
+name: youknow
+version: 1
+bundles:
+  - base-runtime
+plugins:
+  - ctx.llm
+  - ctx.tools
+  - ctx.approval
+ui: none
+network: local-only

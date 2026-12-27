@@ -3,6 +3,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { checkEnv, readConfig, type EnvCheckResult } from './config.js';
 import { redact } from './logger.js';
+import { verifyPin } from '../bridge/versionPin.js';
 import type { ErrorCode } from './errors.js';
 
 export interface DoctorDeps {
@@ -89,6 +90,10 @@ export function runDoctor(deps: DoctorDeps = {}): DoctorReport {
   if (!pnpmOk) problems.push(`pnpm ${pnpmVersion ?? '未安装'} 不满足要求 ${combo.pnpm}`);
   if (harness.version && harness.version !== dshPinned) comboProblems.push('harness/VERSION 与 desktop-runtime.json 的 dsh 版本不一致');
   if (!harness.checksum) comboProblems.push('harness/VERSION 缺少 sha256 校验和');
+  const pinCheck = verifyPin(root);
+  for (const problem of pinCheck.problems) {
+    if (!comboProblems.includes(problem)) comboProblems.push(problem);
+  }
   if (!envCheck.ok) problems.push(`环境变量前缀违规：${envCheck.violations.join(', ')}`);
   if (env.DSH_TELEMETRY_DISABLED !== '1') problems.push('DSH_TELEMETRY_DISABLED 未设为 1');
   if (!nativeModule.available) problems.push(`原生模块不可用：${nativeModule.detail}`);

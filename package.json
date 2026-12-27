@@ -16,6 +16,7 @@
     "check": "npm run typecheck && npm run lint && npm test",
     "build": "tsc -p tsconfig.json",
     "doctor": "npm run build && node scripts/doctor.mjs",
+    "dump-config": "npm run build && node scripts/dump-config.mjs",
     "compliance:check": "npm run build && node scripts/compliance-check.mjs"
   },
   "dependencies": {

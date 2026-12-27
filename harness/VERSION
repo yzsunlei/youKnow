@@ -1,0 +1,6 @@
+version=0.2.2-rc.5
+sha256=67da5a3c458f46cd278e0eec6ad0e3a44e99fd13087c6f11a1b362268900a52c
+sha1=b540ae0577939a34c43fdc6bf44f034b2de040e5
+integrity=sha512-cNbp12tLYLUTXaVli7zwwMjzmmEVCD1PRldg4oKtXM4+lFYckcaliMS2PU/FoThB4iAN/fKOSID0nrtRZU4Gjw==
+tarball=https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.2-rc.5.tgz
+note=全项目唯一版本来源；开发者预览版，无 GA 稳定版，未经安全审计。不跟随 latest/next。校验和为 npm registry tarball 实测值（sha1 与 dist.shasum 一致）。升级须过回归 + 会话日志反查 + 登记与 NOTICE 更新。
