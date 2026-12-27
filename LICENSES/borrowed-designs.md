@@ -1,0 +1,20 @@
+# 借鉴设计登记 · youKnow
+
+> 纪律：**只借鉴设计，不复制源码**。新工程重新编号 D01…，「是否复制代码」一律「否」；
+> 由「否」改「是」须先取得书面授权并在此登记凭证，否则禁止合并（`compliance:check` 会阻断）。
+> 本表沿用 pyEdu 的表格格式，但两个工程互不复用代码。
+
+| 编号 | 借鉴点 | 来源项目 | 来源位置 | 本仓库落点 | 是否复制代码 |
+| --- | --- | --- | --- | --- | --- |
+| D01 | 服务装配顺序（先协议/配置，后服务、IPC、窗口） | DeepSeek Harness 0.2.2-rc.5（MIT）／Reviva 1.5.2（设计概念） | `electron/main.js` 概念 | `electron/src/server/serviceAssembly.ts`、`apps/desktop/electron/main.ts` | 否 |
+| D02 | 单通道流式事件 + 前端按类型分发 | DeepSeek Harness 0.2.2-rc.5（MIT）／Reviva 1.5.2（设计概念） | `session.event` 概念 | `electron/src/server/ipc.ts`（`agent:chunk` 分发契约） | 否 |
+| D03 | 工具面分层过滤 | Reviva 1.5.2（设计概念） | `toolSelection.js` 概念 | `electron/src/bridge/pluginRegistry.ts`（已审查插件 + 三段 waterfall） | 否 |
+| D04 | 审批中断与恢复 | DeepSeek Harness 0.2.2-rc.5（MIT）／Reviva 1.5.2（设计概念） | `ctx.approval` 概念 | `electron/src/bridge/approvalBridge.ts`、`electron/src/compliance/threeLayerDefense.ts` | 否 |
+| D05 | 事件溯源留痕（仅追加日志为会话真源） | DeepSeek Harness 0.2.2-rc.5（MIT） | `SessionEvent` / JSONL provider 概念 | `electron/src/bridge/sessionLogSync.ts`（概念层，非代码复制） | 否 |
+
+## 许可备忘
+
+- **DeepSeek Harness 0.2.2-rc.5**：MIT，开发者预览版、无 GA 稳定版、未经安全审计；本工程经 `harness/VERSION` 钉版本 + 校验和，以独立进程接入，不修改上游源码。
+- **Reviva 1.5.2**：AGPL-3.0 + 商业授权双授权。本工程**不**引入其源码、依赖、vendored 目录、内置资产（PROMPT、config、PPT 模板与动画素材、officecli、内置 Python、`docs/images`）、品牌与商标；上表仅登记设计概念，落点均为 clean-room 自研。
+- 后续期次追加登记从 D06 起（M1：工作台布局、学习台三栏与步骤时间线、检索→上下文包→引用回指），须同步 `NOTICE` 与 `compliance:check`。
+- 借鉴登记起号规则（D12 待拍板项）：新工程重新编号 D01…，本表已按此执行。

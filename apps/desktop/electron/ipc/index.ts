@@ -2,10 +2,12 @@
 import { ipcMain } from 'electron';
 import { IpcRegistry } from '../../../../electron/src/server/ipc.js';
 import { registerSystemDomain } from '../../../../electron/src/server/doctorHandlers.js';
+import { registerComplianceDomain } from '../../../../electron/src/compliance/handlers.js';
 
 export function createIpcRegistry(): IpcRegistry {
   const registry = new IpcRegistry();
   registerSystemDomain(registry);
+  registerComplianceDomain(registry);
   return registry;
 }
 

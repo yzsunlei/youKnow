@@ -1,0 +1,18 @@
+/** 每期合并前门禁：借鉴登记、clean-room 资产、许可、版本、patch、环境与遥测。 */
+import path from 'node:path';
+import { runComplianceCheck } from '../dist/electron/src/compliance/check.js';
+
+const root = path.resolve(import.meta.dirname, '..');
+const report = runComplianceCheck(root);
+const { checks } = report;
+console.log(`借鉴登记：${checks.borrowRegister.entries.length} 条，覆盖率 ${(checks.borrowRegister.coverage * 100).toFixed(0)}%`);
+console.log(`clean-room：扫描 ${checks.cleanRoom.scanned} 个文件，命中 ${checks.cleanRoom.hits.length} 项`);
+console.log(`许可审计：${checks.licenses.dependencies.length} 个依赖，NOTICE ${checks.licenses.noticeRows.length} 行`);
+console.log(`版本钉：${checks.versionPin.ok ? '一致' : '漂移'}；patch 范围：${checks.patchScope.ok ? '已文档化' : '未文档化'}`);
+console.log(`遥测：${checks.env.telemetryDisabled ? '已关闭' : '未关闭'}；环境前缀：${checks.env.ok ? '合规' : '违规'}`);
+if (report.problems.length) {
+  for (const p of report.problems) console.error(`  ✗ ${p}`);
+  console.error(`\ncompliance:check 未通过（${report.errCode}）`);
+  process.exit(1);
+}
+console.log(`compliance:check 通过`);

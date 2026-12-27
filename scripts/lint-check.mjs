@@ -20,9 +20,10 @@ const codeFiles = [
   ...walk(path.join(root, 'apps', 'desktop')),
   ...walk(path.join(root, 'scripts')),
   ...walk(path.join(root, 'harness')),
-  // 门禁脚本本身定义禁用词，不参与自身扫描
+  // 门禁实现本身要定义禁用词，不参与自身扫描（与 cleanRoom.ts 的排除口径一致）
 ].filter((p) => /\.(ts|mjs|js|vue|json|yml)$/.test(p)
-  && p !== path.join(root, 'scripts', 'lint-check.mjs'));
+  && p !== path.join(root, 'scripts', 'lint-check.mjs')
+  && p !== path.join(root, 'electron', 'src', 'compliance', 'cleanRoom.ts'));
 
 const forbidden = [
   { re: /ctx\.slots/, why: 'dsh Desktop/Web 的 React Client 插槽' },
