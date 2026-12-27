@@ -1,0 +1,84 @@
+/** 统一错误码清单：大写下划线，不发明同义码或自由文本错误。 */
+export const ERROR_CODES = [
+  'SESSION_LOG_MISSING',
+  'SESSION_LOG_CONFLICT',
+  'APPROVAL_REJECTED',
+  'APPROVAL_UNAVAILABLE',
+  'SANDBOX_PARTIAL_UNSAFE',
+  'PROMPT_VERSION_MISSING',
+  'ARTIFACT_SCHEMA_INVALID',
+  'PROPOSAL_SOURCE_MISSING',
+  'DSH_VERSION_MISMATCH',
+  'BORROW_REGISTER_MISSING',
+  'PATCH_SCOPE_UNDOCUMENTED',
+  'SCHEMA_VERSION_TOO_HIGH',
+  'NOT_ENABLED',
+  'INVALID_ARGUMENT',
+  'INTERNAL_ERROR',
+] as const;
+
+export type ErrorCode = (typeof ERROR_CODES)[number];
+
+const ERROR_MESSAGES: Record<ErrorCode, string> = {
+  SESSION_LOG_MISSING: '会话日志缺失，请检查工作区备份后重试',
+  SESSION_LOG_CONFLICT: '会话日志与索引不一致，已按日志为准重建派生视图',
+  APPROVAL_REJECTED: '该操作未获批准，已拒绝执行',
+  APPROVAL_UNAVAILABLE: '审批通道不可用，已按未批准处理',
+  SANDBOX_PARTIAL_UNSAFE: 'Windows 沙箱为 partial，无法提供绝对保证，已降级或拒绝',
+  PROMPT_VERSION_MISSING: '提示词版本缺失',
+  ARTIFACT_SCHEMA_INVALID: '产物不符合登记的结构定义',
+  PROPOSAL_SOURCE_MISSING: '提案缺少来源与段落引用',
+  DSH_VERSION_MISMATCH: '内核版本或校验和不匹配，已拒绝启动内核',
+  BORROW_REGISTER_MISSING: '借鉴登记或许可门禁未通过',
+  PATCH_SCOPE_UNDOCUMENTED: '配置 patch 未写明覆盖范围',
+  SCHEMA_VERSION_TOO_HIGH: '业务库版本高于本程序支持版本，请升级程序后再打开',
+  NOT_ENABLED: '该视图尚未启用',
+  INVALID_ARGUMENT: '请求参数不合法',
+  INTERNAL_ERROR: '发生内部错误，请查看本机日志',
+};
+
+/** 成功响应恒为 errCode:0；失败用清单内错误码，data 恒为 null。 */
+export interface Response<T> {
+  errCode: 0 | ErrorCode;
+  errMsg: string;
+  data: T | null;
+}
+
+export class AppError extends Error {
+  readonly code: ErrorCode;
+  constructor(code: ErrorCode, message?: string) {
+    super(message ?? ERROR_MESSAGES[code]);
+    this.name = 'AppError';
+    this.code = code;
+  }
+}
+
+export function ok<T>(data: T): Response<T> {
+  return { errCode: 0, errMsg: '', data };
+}
+
+export function fail(code: ErrorCode, message?: string): Response<null> {
+  return { errCode: code, errMsg: message ?? ERROR_MESSAGES[code], data: null };
+}
+
+export function errorMessage(code: ErrorCode): string {
+  return ERROR_MESSAGES[code];
+}
+
+/** IPC handler 统一包装：业务异常转错误码，未知异常不泄露堆栈与路径。 */
+export function toResponse<T>(fn: () => T | Promise<T>): Promise<Response<T>> {
+  return (async () => {
+    try {
+      return ok(await fn());
+    } catch (error) {
+      if (error instanceof AppError) return fail(error.code, error.message) as Response<T>;
+      return fail('INTERNAL_ERROR') as Response<T>;
+    }
+  })();
+}
+
+export function assertCode(value: string): asserts value is ErrorCode {
+  if (!(ERROR_CODES as readonly string[]).includes(value)) {
+    throw new AppError('INVALID_ARGUMENT', `未知错误码：${value}`);
+  }
+}

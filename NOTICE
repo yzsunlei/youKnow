@@ -1,0 +1,21 @@
+youKnow · AI 学习工作台 — 第三方声明（NOTICE）
+
+本工程采用 MIT 许可，主体版权归 youKnow contributors。下列为运行时 / 构建期第三方依赖与许可声明；
+每期合并前由 compliance:check 复核，M6 发行前做全量复核。
+
+| 组件 | 版本 | 许可 | 用途 | 再分发义务 |
+| --- | --- | --- | --- | --- |
+| Electron | 38.7.2 | MIT | 桌面壳 | 随安装包保留 LICENSE |
+| Node.js 运行时 | >=24.9.0（安装包内置） | MIT | 主进程运行时 | 随安装包保留 LICENSE |
+| pnpm | 11.28.5（安装包内置） | MIT | 包管理 | 随安装包保留 LICENSE |
+| better-sqlite3 | 12.4.1 | MIT | 业务库原生模块 | 随安装包保留 LICENSE |
+| Vue | 3.5.22 | MIT | 自研前端框架 | 保留版权声明 |
+| Pinia | 3.0.3 | MIT | 前端状态 | 保留版权声明 |
+| Vite | 7.2.2 | MIT | 构建工具 | 构建期，不随包分发 |
+| TypeScript | 5.9.3 | Apache-2.0 | 构建期类型检查 | 构建期，不随包分发 |
+| Vitest | 3.2.4 | MIT | 测试 | 构建期，不随包分发 |
+| DeepSeek Harness (dsh) | 0.2.2-rc.5（开发者预览版） | MIT | 本地内核（独立进程） | 见 harness/VERSION；未经安全审计，README 明示缺口 |
+
+自制资源（提示词、模板、图标、字体）尚为空；新增时须登记来源与许可并追加到本表。
+本工程不复制 Reviva（AGPL-3.0）的源码、内置资产与品牌，借鉴设计逐条登记在
+LICENSES/borrowed-designs.md，且「是否复制代码」一律为「否」。

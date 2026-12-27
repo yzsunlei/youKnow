@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "platform": "win32-x64",
+  "note": "Electron / Node / better-sqlite3 原生模块 / dsh 四者的版本组合清单；启动组合漂移时拒绝启动内核。实际运行环境由 system:doctor 回填与校验。",
+  "electron": "38.7.2",
+  "node": ">=24.9.0",
+  "pnpm": "11.28.5",
+  "betterSqlite3": "12.4.1",
+  "dsh": "0.2.2-rc.5",
+  "dshChecksumFile": "harness/VERSION",
+  "telemetry": {
+    "DSH_TELEMETRY_DISABLED": "1",
+    "dsh-session-log-deepseek": "disabled"
+  }
+}

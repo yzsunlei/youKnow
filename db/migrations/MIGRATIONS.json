@@ -1,0 +1,9 @@
+{
+  "note": "只追加：按 v001 起顺序执行，不得改既有列语义；每步独立事务，迁移前自动备份。",
+  "versions": [
+    "v001_base.sql",
+    "v002_artifacts.sql",
+    "v003_wiki.sql",
+    "v004_agents.sql"
+  ]
+}
