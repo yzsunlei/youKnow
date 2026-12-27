@@ -7,6 +7,7 @@ const report = runComplianceCheck(root);
 const { checks } = report;
 console.log(`借鉴登记：${checks.borrowRegister.entries.length} 条，覆盖率 ${(checks.borrowRegister.coverage * 100).toFixed(0)}%`);
 console.log(`clean-room：扫描 ${checks.cleanRoom.scanned} 个文件，命中 ${checks.cleanRoom.hits.length} 项`);
+console.log(`内置资产：扫描 ${checks.builtinAssets.scanned} 项，命中 ${checks.builtinAssets.hits.length} 项`);
 console.log(`许可审计：${checks.licenses.dependencies.length} 个依赖，NOTICE ${checks.licenses.noticeRows.length} 行`);
 console.log(`版本钉：${checks.versionPin.ok ? '一致' : '漂移'}；patch 范围：${checks.patchScope.ok ? '已文档化' : '未文档化'}`);
 console.log(`遥测：${checks.env.telemetryDisabled ? '已关闭' : '未关闭'}；环境前缀：${checks.env.ok ? '合规' : '违规'}`);

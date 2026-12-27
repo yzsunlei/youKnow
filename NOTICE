@@ -22,8 +22,11 @@ youKnow · AI 学习工作台 — 第三方声明（NOTICE）
 产物 Schema `harness/plugins/schemas/*.json` 与工具清单 `harness/plugins/tools.json`；
 M3 模块 06 新增自制 `harness/plugins/wiki.json`（三档检索组合 / 工具清单 / 风险规则）与
 `harness/plugins/skills/wiki-maintenance.md`（`ctx.skills` 操作手册），
-均为本工程 clean-room 自撰，无第三方来源、无再分发义务；预览组件、静态 HTML 与 Wiki 视图亦为自研，
-不引入图标 / 字体 / 动画素材。
+M4 模块 07 新增自制 `harness/plugins/agents.json`（四级 Skill scope / 4 个内置 Agent 配置 / 自制 Skill 索引 /
+MCP 连接插件与不支持项清单 / 子代理剔除清单 / 健康检查项）与自制手册
+`harness/plugins/skills/agent-authoring.md`、`harness/plugins/skills/study-workflow.md`，
+均为本工程 clean-room 自撰，无第三方来源、无再分发义务；预览组件、静态 HTML、Wiki 与 Agent 视图亦为自研，
+不引入图标 / 字体 / 动画素材，不复制任何既有项目的内置 Agent / Skill 资产。
 后续新增自制资源须登记来源与许可并追加到本表。
 本工程不复制 Reviva（AGPL-3.0）的源码、内置资产与品牌，借鉴设计逐条登记在
 LICENSES/borrowed-designs.md，且「是否复制代码」一律为「否」。

@@ -15,7 +15,8 @@
 | `schemas/<schema_version>.json` | 产物 JSON Schema；由 `schemaRegistry` 登记，校验失败返回 `ARTIFACT_SCHEMA_INVALID` |
 | `prompts/creation.json` | 自制提示词版本，只追加；`prompt_versions` 表可重放历史任务 |
 | `wiki.json` | M3 检索 / 提案 / 审计工具清单、`tiers` 三档挂载组合、`executors` 查表名、`skills` 手册索引、`riskRules` 高风险规则 |
-| `skills/wiki-maintenance.md` | 自制操作手册，供 `ctx.skills` 登记到 `skill_index`；只写纪律，不写页面 |
+| `agents.json` | M4 生态配置：`capabilities` / `skillScopes` 四级优先级 / `builtinAgents` 自制内置 Agent / `skills` / `mcpServers` 每服务器连接插件 / `mcpUnsupported` / `subagent` 工具面剔除 / `healthChecks` / `executors` 查表名 |
+| `skills/*.md` | 自制操作手册，供 `ctx.skills` 登记到 `skill_index`；只写纪律，不写页面、不复制内置资产 |
 
 ## 扩展纪律（M2 首批 3 个）
 
@@ -33,3 +34,12 @@
 `cordis.patch.yml` 的 `wikiTiers` 整块用 `enabled` / `default` / `deny` 控制三档挂载组合，
 `deny` 走 02 的 `ToolGuard` 单调拒绝；变更覆盖范围先登记 `docs/patch-coverage.md`。
 `tests/wiki-config.test.ts` 用「只改配置新增一档」做扩展验证用例。
+
+## 扩展纪律（M4 Agent 生态）
+
+`agents.json` 声明四级 `skillScopes`（`project-dsh` 100 > `project-agents` 200 > `user-dsh` 400 > `user-agents` 500）、
+3~5 个自制学习向内置 Agent、每服务器一个 MCP 连接插件、子代理工具面剔除清单与 executor 查表名。
+`cordis.patch.yml` 的 `agentEcosystem` 整块用 `enabled` / `default` / `deny` 控制能力挂载与默认 scope，
+`checkPatchScope()` 逐键比对覆盖表；`docs/mcp-gaps.md` 登记 MCP 不支持项。
+新增一个同类 Agent / skill / MCP 服务器只改配置 + 自制提示词 + 自制手册，外层运行时代码零改动；
+`tests/agents-config.test.ts` 用这套流程做扩展验证用例。

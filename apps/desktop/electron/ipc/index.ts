@@ -1,7 +1,7 @@
 /** 按域注册 IPC；本文件只做装配，不写业务逻辑。 */
 import { ipcMain } from 'electron';
 import type { DbLike } from '../../../../electron/src/db/connection.js';
-import { IpcRegistry, M3_ENABLED_DOMAINS } from '../../../../electron/src/server/ipc.js';
+import { IpcRegistry, M4_ENABLED_DOMAINS } from '../../../../electron/src/server/ipc.js';
 import { registerSystemDomain } from '../../../../electron/src/server/doctorHandlers.js';
 import { registerComplianceDomain } from '../../../../electron/src/compliance/handlers.js';
 import { createChatContext, registerChatDomain, registerUsageDomain } from '../../../../electron/src/chat/handlers.js';
@@ -10,21 +10,26 @@ import { createArtifactContext } from '../../../../electron/src/artifacts/artifa
 import { registerArtifactsDomain } from '../../../../electron/src/artifacts/handlers.js';
 import { createWikiContext } from '../../../../electron/src/wiki/wikiService.js';
 import { contextPackForChat, registerWikiDomain } from '../../../../electron/src/wiki/handlers.js';
+import { createAgentContext } from '../../../../electron/src/agents/agentService.js';
+import { registerAgentsDomain } from '../../../../electron/src/agents/handlers.js';
 
 export function createIpcRegistry(
   db: DbLike,
   options: { emit?: (event: string, payload: unknown) => void; root?: string } = {},
 ): IpcRegistry {
   const root = options.root ?? process.cwd();
-  const registry = new IpcRegistry({ enabledDomains: M3_ENABLED_DOMAINS });
+  const registry = new IpcRegistry({ enabledDomains: M4_ENABLED_DOMAINS });
   registerSystemDomain(registry);
   registerComplianceDomain(registry, root);
 
   const sourceCtx = createSourceNotesContext(db);
   registerSourceNotesDomains(registry, sourceCtx);
 
+  // 06 先同步 wiki 手册到 skill_index，07 再同步自制手册与内置 Agent，避免同 id 不同版本冲突。
   const wikiCtx = createWikiContext(db, { root });
   registerWikiDomain(registry, wikiCtx);
+  const agentCtx = createAgentContext(db, { root });
+  registerAgentsDomain(registry, agentCtx);
 
   const ctx = createChatContext(db, {
     emit: options.emit,

@@ -18,6 +18,10 @@
 | D10 | 提案制知识维护（来源必填、人工审核后写页） | Reviva 1.5.2（设计概念） | 知识库维护流程概念 | `electron/src/wiki/proposeUpdate.ts` | 否 |
 | D11 | citation 锚点回指到来源与切块 | Reviva 1.5.2（设计概念） | 引用回指概念 | `electron/src/wiki/citation.ts` | 否 |
 | D12 | Wiki 页面 Lint / 语义审计思路（只读工具） | Reviva 1.5.2（设计概念） | 页面审计概念 | `electron/src/wiki/lint.ts`、`electron/src/wiki/semanticAudit.ts` | 否 |
+| D13 | 自定义 Agent / Skill 配置模型（提示词 / 模型 / 技能 / 工具绑定） | DeepSeek Harness 0.2.2-rc.5（MIT）／Reviva 1.5.2（设计概念） | 自定义 Agent 与 `ctx.skills` 概念 | `electron/src/agents/agentConfig.ts`、`harness/plugins/agents.json` | 否 |
+| D14 | `ctx.skills` 宿主层 + scope 层四级优先级本地发现 | DeepSeek Harness 0.2.2-rc.5（MIT） | skills provider / `skills/change` 概念 | `electron/src/agents/skillDiscovery.ts` | 否 |
+| D15 | `ctx.mcpManager` 每服务器一个连接插件 | DeepSeek Harness 0.2.2-rc.5（MIT） | MCP 服务器连接插件概念 | `electron/src/agents/mcpManager.ts` | 否 |
+| D16 | 子代理工具面收敛与协作状态插件按 scope 生效 | DeepSeek Harness 0.2.2-rc.5（MIT） | `SubagentActivation` / Goal-Todo-Plan 状态插件概念 | `electron/src/agents/subagentGuard.ts` | 否 |
 
 ## 许可备忘
 
@@ -27,5 +31,8 @@
   M2 模块 05 追加 D09（创作工具三形态与产物 / 提示词版本索引）。
 - 模块 06 规格起草时写的 D09 / D10 / D11 是当时的起号，实际 D09 已由模块 05 占用；
   按「新工程从 D01 连续起号」纪律顺延为 **D10 提案制知识维护、D11 citation 锚点回指、D12 Wiki 页面 Lint / 语义审计思路**，
-  编号不跳号、不复用。后续期次从 D13 起，追加时须同步 `NOTICE` 与 `compliance:check`。
+  编号不跳号、不复用。
+- M4 模块 07 追加 D13–D16（自定义 Agent/Skill 配置、`ctx.skills` 四级优先级发现、`ctx.mcpManager` 每服务器连接插件、
+  子代理工具面收敛）；内置 Agent / Skill 资产均为自制，`compliance:check` 新增内置资产来源门禁。
+  后续期次从 D17 起，追加时须同步 `NOTICE` 与 `compliance:check`。
 - 借鉴登记起号规则（D12 待拍板项）：新工程重新编号 D01…，本表已按此执行。

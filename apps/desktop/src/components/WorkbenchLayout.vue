@@ -6,6 +6,7 @@ const rails = [
   { key: 'notes', label: '笔记', to: '/notes' },
   { key: 'artifacts', label: '创作', to: '/artifacts' },
   { key: 'wiki', label: '知识库', to: '/wiki' },
+  { key: 'agents', label: 'Agent', to: '/agents' },
 ];
 </script>
 

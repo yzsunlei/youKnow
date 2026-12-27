@@ -1,0 +1,102 @@
+{
+  "capabilities": [
+    { "id": "builtin-agents", "executor": "agent-profile-save" },
+    { "id": "skill-discovery", "executor": "skill-snapshot" },
+    { "id": "mcp-manager", "executor": "mcp-connect" },
+    { "id": "subagent", "executor": "subagent-activate" },
+    { "id": "health", "executor": "health-probe" }
+  ],
+  "skillScopes": [
+    { "id": "project-dsh", "layer": "host", "priority": 100, "path": ".dsh/skills" },
+    { "id": "project-agents", "layer": "scope", "priority": 200, "path": "agents/skills" },
+    { "id": "user-dsh", "layer": "host", "priority": 400, "path": ".dsh/skills-user" },
+    { "id": "user-agents", "layer": "scope", "priority": 500, "path": "agents/skills-user" }
+  ],
+  "builtinAgents": [
+    {
+      "id": "study-coach",
+      "name": "学习教练",
+      "prompt": "自制提示词：先复述学习目标，再把材料拆成可检验的小步骤；每步给出可自测的问题，不编造材料之外的结论。",
+      "model": "local-default",
+      "skills": ["study-workflow"],
+      "tools": ["wiki-retrieve", "notes-save"]
+    },
+    {
+      "id": "quiz-designer",
+      "name": "出题助手",
+      "prompt": "自制提示词：仅依据给定材料出题，题干与答案必须能在来源切块中找到依据；材料不足时明确说明而不是补写。",
+      "model": "local-default",
+      "skills": ["agent-authoring"],
+      "tools": ["quiz", "wiki-retrieve"]
+    },
+    {
+      "id": "reading-notes",
+      "name": "阅读笔记员",
+      "prompt": "自制提示词：把材料整理为要点、疑问与待核实项三段，要点逐条附来源切块编号；不确定处标注待核实，不做推断补全。",
+      "model": "local-default",
+      "skills": ["study-workflow"],
+      "tools": ["notes-save", "wiki-retrieve"]
+    },
+    {
+      "id": "wiki-curator",
+      "name": "知识整理员",
+      "prompt": "自制提示词：只按提案制维护知识库；先检索并回指来源，再提交带 sourceIds 与 passageIds 的提案，绝不直接写页。",
+      "model": "local-default",
+      "skills": ["study-workflow"],
+      "tools": ["wiki-propose", "wiki-cite"]
+    }
+  ],
+  "skills": [
+    {
+      "id": "agent-authoring",
+      "scope": "project-agents",
+      "path": "harness/plugins/skills/agent-authoring.md",
+      "priority": 200,
+      "enabled": true
+    },
+    {
+      "id": "study-workflow",
+      "scope": "project-agents",
+      "path": "harness/plugins/skills/study-workflow.md",
+      "priority": 200,
+      "enabled": true
+    }
+  ],
+  "mcpServers": [
+    {
+      "id": "local-notes-http",
+      "transport": "http",
+      "endpoint": "http://127.0.0.1:7391/mcp",
+      "credentialRef": "cred-local-notes",
+      "tools": ["external-notes-lookup", "external-notes-append"],
+      "enabled": true
+    },
+    {
+      "id": "local-library-sse",
+      "transport": "sse",
+      "endpoint": "http://127.0.0.1:7392/sse",
+      "tools": ["external-library-search"],
+      "enabled": true
+    }
+  ],
+  "mcpUnsupported": [
+    { "id": "prompt-templates", "hint": "MCP 提示词模板不受支持：dsh 客户端不发布该能力，返回 MCP_CAPABILITY_UNSUPPORTED" },
+    { "id": "elicitation", "hint": "MCP 人工输入征询不受支持：不伪造实现，返回 MCP_CAPABILITY_UNSUPPORTED" },
+    { "id": "task-based-execution", "hint": "MCP 基于任务的执行不受支持：不伪造实现，返回 MCP_CAPABILITY_UNSUPPORTED" },
+    { "id": "resource-subscription", "hint": "MCP 资源订阅不受支持：不伪造实现，返回 MCP_CAPABILITY_UNSUPPORTED" }
+  ],
+  "subagent": {
+    "activation": "SubagentActivation",
+    "excludedGlobalTools": [
+      "agents-save", "agents-health", "mcp-manager", "settings-set",
+      "tool-visibility", "app-update", "workspace-admin"
+    ],
+    "scopedStatePlugins": ["compaction", "goal", "todo", "plan", "schedule", "jobs"]
+  },
+  "bindableTools": [
+    "wiki-retrieve", "wiki-cite", "wiki-propose", "quiz", "flashcards", "mindmap",
+    "notes-save", "external-notes-lookup", "external-notes-append", "external-library-search"
+  ],
+  "healthChecks": ["agent-profiles", "skill-index", "mcp-connections", "subagent-tool-surface"],
+  "executors": ["agent-profile-save", "skill-snapshot", "mcp-connect", "subagent-activate", "health-probe"]
+}

@@ -13,7 +13,7 @@
 | M1 | 对话工作台 + 资料 / 笔记 / 检索 + 首个可开源版本 | 模块 03 / 04 已落地并跑通 U1→U5 闭环（见 `docs/m1-chat-workspace.md`、`docs/m1-source-notes.md`） |
 | M2 | 创作工具首批 3 个（测验 / 闪卡 / 思维导图） | 模块 05 已落地（见 `docs/m2-creation-tools.md`）；后续批次按配置扩展 |
 | M3 | Wiki 知识库与提案制 | 模块 06 已落地（见 `docs/m3-wiki-proposal.md`）；三档检索 / 提案审核 / 只读审计可用 |
-| M4 | Agent 生态与扩展 | 未启动 |
+| M4 | Agent 生态与扩展 | 模块 07 已落地（见 `docs/m4-agent-ecosystem.md`、`docs/mcp-gaps.md`）；自定义 Agent / 四级 Skill 发现 / MCP 连接插件 / 子代理工具面收敛可用 |
 | M5 | 高级能力插件（可选、可裁剪） | 未启动 |
 | M6 | 打磨与正式发行 | 未启动 |
 
@@ -30,7 +30,7 @@ M0 Go 拍板后按「实现 → 自测 → 提交」逐模块推进 M1；Go 是�
 | `system:doctor` / 版本组合清单 | 可用（模块 01） |
 | dsh 钉版本校验 / stdio JSON-RPC 驱动 | 可用（模块 02，未接真实 dsh 进程） |
 | 审批桥接 / 取消守卫 / 会话日志交接 | 可用（模块 02） |
-| 借鉴登记 D01–D12 / clean-room 门禁 / 许可审计 / 三层防线 | 可用（模块 09 + 03/04 追加 D06–D08、05 追加 D09、06 追加 D10–D12） |
+| 借鉴登记 D01–D16 / clean-room 门禁 / 内置资产来源审计 / 许可审计 / 三层防线 | 可用（模块 09 + 03/04 追加 D06–D08、05 追加 D09、06 追加 D10–D12、07 追加 D13–D16） |
 | 对话工作台：五个 `chat:*` 通道、单 Agent 生命周期、会话事件溯源 | 可用（模块 03） |
 | `agent:chunk` 单通道流式、自研 Vue 组件族、模型配置面板 | 可用（模块 03） |
 | `model_calls` / `usage_daily` / `usage:summary` | 可用（模块 03） |
@@ -46,9 +46,17 @@ M0 Go 拍板后按「实现 → 自测 → 提交」逐模块推进 M1；Go 是�
 | `citation` 锚点回指 `source_files` + `document_chunks` | 可用（模块 06） |
 | 提案制：`wiki:propose` → 人工 `wiki:decide` → `approved` 才写页 | 可用（模块 06） |
 | `wiki-lint` / `wiki-semantic-audit` 只读插件与 `ctx.skills` 手册索引 | 可用（模块 06） |
+| 自定义 Agent（提示词 / 模型 / 技能 / 工具绑定）落 `agent_profiles`，经 `pluginRegistry` 生效 | 可用（模块 07） |
+| `ctx.skills` 宿主层 + scope 层四级优先级非递归发现、`skills/change` 后 `snapshot()` 重取 | 可用（模块 07） |
+| `ctx.mcpManager` 每服务器一个连接插件，MCP 工具作为普通 Harness 工具 | 可用（模块 07，本地确定性 seam） |
+| MCP 不支持项明确提示 `MCP_CAPABILITY_UNSUPPORTED`，不伪造实现 | 可用（模块 07，见 `docs/mcp-gaps.md`） |
+| 子代理工具面强制剔除全局自管理类工具、协作状态插件按 scope 生效 | 可用（模块 07） |
+| `agents:save/list/health/skills/mcp/invoke` 与内置资产来源门禁 | 可用（模块 07） |
+| `agentEcosystem` patch 整块控制能力挂载与默认 scope | 可用（模块 07） |
 | 与真实模型的一次端到端对话 | 未验证（需真实 dsh 进程与用户自配 provider） |
 | 真实外部渲染服务 / 真实内置 Agent 调用 | 未验证（M2 走本地 executor seam，断网可用） |
 | 语义 / 向量检索、真实模型参与的语义审计 | 未实现（M3 为本地确定性核对，见 `docs/m3-wiki-proposal.md`） |
+| 真实 MCP HTTP/SSE 网络调用、真实 dsh Subagent / Compaction 进程、AI 生成 Skill 的真实模型调用 | 未验证（M4 走本地确定性 seam，断网可用，见 `docs/m4-agent-ecosystem.md`） |
 
 ## 已知安全缺口（如实披露）
 

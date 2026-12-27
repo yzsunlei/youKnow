@@ -10,7 +10,8 @@ export const IPC_DOMAINS = {
   artifacts: ['run', 'list', 'preview'],
   /** 06 的 list / audit 为本模块内新增动作：列表快照与只读审计，不引入新域。 */
   wiki: ['search', 'propose', 'decide', 'list', 'audit'],
-  agents: ['save', 'list'],
+  /** 07 的 health / skills / mcp / invoke 为本模块内新增动作，不引入新域。 */
+  agents: ['save', 'list', 'health', 'skills', 'mcp', 'invoke'],
   settings: ['get', 'set'],
   usage: ['summary'],
   /** 03 模型配置面板专用域：配置与凭据分离，返回值恒不含 Key。 */
@@ -33,6 +34,9 @@ export const M2_ENABLED_DOMAINS: readonly IpcDomain[] = [...M1_ENABLED_DOMAINS, 
 
 /** M3 开放 Wiki 知识库域；三档挂载组合在 wikiTiers patch 层，不在开放域里写档位分支。 */
 export const M3_ENABLED_DOMAINS: readonly IpcDomain[] = [...M2_ENABLED_DOMAINS, 'wiki'];
+
+/** M4 开放 Agent 生态域；能力挂载与默认 scope 在 agentEcosystem patch 层，不写能力分支。 */
+export const M4_ENABLED_DOMAINS: readonly IpcDomain[] = [...M3_ENABLED_DOMAINS, 'agents'];
 
 /** 主进程 → 渲染进程的事件通道白名单；单通道流式，不引入独立 WebSocket 服务。 */
 export const EVENT_CHANNELS = [

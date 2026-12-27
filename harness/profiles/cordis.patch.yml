@@ -17,3 +17,9 @@ wikiTiers:
   enabled: [tier-lexical, tier-context, tier-cited]
   default: tier-cited
   deny: []
+# Agent 生态能力挂载 / 默认 skill scope / 拒绝能力只在此整块表达；
+# 内置 Agent、四级 scope、MCP 连接插件与子代理剔除清单在 harness/plugins/agents.json，运行时按 id 查表。
+agentEcosystem:
+  enabled: [builtin-agents, skill-discovery, mcp-manager, subagent, health]
+  default: project-agents
+  deny: []
